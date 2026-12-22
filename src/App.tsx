@@ -11,6 +11,8 @@ import {
   ExternalLink,
   Eye,
   LayoutDashboard,
+  Lock,
+  LogOut,
   Map as MapIcon,
   MapPin,
   MoreHorizontal,
@@ -29,6 +31,7 @@ import {
   INITIAL_METERS,
   PHASE_RECORDS,
   MAP_CENTER,
+  PROVIDER_INFO,
 } from './data/seedData';
 import type { GeoAsset, RoleMode, ServiceLog, WaterMeter } from './types';
 import {
@@ -46,16 +49,25 @@ import { OperationsScopeView } from './components/OperationsScopeView';
 import { ServiceLogModal } from './components/ServiceLogModal';
 import { ShareLinksModal } from './components/ShareLinksModal';
 import { AddPinModal } from './components/AddPinModal';
+import { StaffAuthModal } from './components/StaffAuthModal';
 
 type NavTab = 'overview' | 'map' | 'water' | 'scope' | 'assets' | 'logs' | 'contract';
 
-const STORAGE_KEY = 'williamsburg_fate_hoa_v1';
+const STORAGE_KEY = 'williamsburg_fate_hoa_v2';
+const AUTH_TOKEN_KEY = 'williamsburg_staff_token';
+const AUTH_ROLE_KEY = 'williamsburg_staff_role';
 
-function readInitialRole(): RoleMode {
-  const params = new URLSearchParams(window.location.search);
-  const m = params.get('mode');
-  if (m === 'hoa' || m === 'provider' || m === 'admin') return m;
-  return 'admin';
+function readInitialAuth(): { role: RoleMode; token: string } {
+  try {
+    const savedToken = sessionStorage.getItem(AUTH_TOKEN_KEY) || '';
+    const savedRole = sessionStorage.getItem(AUTH_ROLE_KEY);
+    if (savedToken && (savedRole === 'admin' || savedRole === 'provider')) {
+      return { role: savedRole, token: savedToken };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return { role: 'hoa', token: '' };
 }
 
 interface PersistedState {
@@ -90,7 +102,10 @@ function loadPersisted(): PersistedState {
 }
 
 export function App() {
-  const [role, setRole] = useState<RoleMode>(() => readInitialRole());
+  const initialAuth = useMemo(() => readInitialAuth(), []);
+  const [role, setRole] = useState<RoleMode>(initialAuth.role);
+  const [staffToken, setStaffToken] = useState<string>(initialAuth.token);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [state, setState] = useState<PersistedState>(() => loadPersisted());
   const [liveSynced, setLiveSynced] = useState<boolean>(false);
@@ -182,21 +197,45 @@ export function App() {
     setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 4500);
   };
 
-  const switchRole = (next: RoleMode) => {
-    setRole(next);
-    const url = new URL(window.location.href);
-    url.searchParams.set('mode', next);
-    if (next === 'hoa') url.searchParams.set('token', 'WF-HOA-2027');
-    else if (next === 'provider') url.searchParams.set('token', 'WF-CREW-01');
-    else url.searchParams.delete('token');
-    window.history.replaceState({}, '', url.toString());
+  const handleAuthenticated = (nextRole: RoleMode, token: string) => {
+    setRole(nextRole);
+    setStaffToken(token);
+    try {
+      sessionStorage.setItem(AUTH_TOKEN_KEY, token);
+      sessionStorage.setItem(AUTH_ROLE_KEY, nextRole);
+    } catch {
+      // Ignore storage errors
+    }
     showToast(
-      next === 'hoa'
-        ? 'Switched to HOA Board Read-Only Portal'
-        : next === 'provider'
-          ? 'Switched to Service Provider Field Mode'
-          : 'Switched to Operations Admin Mode'
+      nextRole === 'admin'
+        ? 'Unlocked Harrison Admin access'
+        : 'Unlocked Harrison Field Crew access'
     );
+  };
+
+  const handleSignOut = () => {
+    setRole('hoa');
+    setStaffToken('');
+    try {
+      sessionStorage.removeItem(AUTH_TOKEN_KEY);
+      sessionStorage.removeItem(AUTH_ROLE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    showToast('Signed out — returned to Read-Only HOA view');
+  };
+
+  const switchRole = (next: RoleMode) => {
+    if (next === 'hoa') {
+      setRole('hoa');
+      showToast('Viewing Read-Only HOA Proof Sample');
+      return;
+    }
+    if (!staffToken) {
+      setAuthModalOpen(true);
+      return;
+    }
+    setRole(next);
   };
 
   const monuments = useMemo(
@@ -205,10 +244,6 @@ export function App() {
   );
   const alertMeters = useMemo(
     () => state.meters.filter((m) => m.cycleGallons >= m.warningThreshold),
-    [state.meters]
-  );
-  const capMeters = useMemo(
-    () => state.meters.filter((m) => m.cycleGallons >= m.capLimit),
     [state.meters]
   );
   const totalCycleGallons = useMemo(
@@ -271,10 +306,13 @@ export function App() {
 
     showToast(`Saved GPS-verified log for ${payload.assetCode}`);
 
-    // Persist to shared Railway backend (silently ignored when running Vite-only)
+    // Persist to shared Cloudflare KV / backend using authenticated staff token
     fetch('/api/logs', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(staffToken ? { Authorization: `Bearer ${staffToken}` } : {}),
+      },
       body: JSON.stringify({ log: newLog, meterUpdate }),
     })
       .then((res) => (res.ok ? res.json() : null))
@@ -296,7 +334,10 @@ export function App() {
 
     fetch('/api/assets', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(staffToken ? { Authorization: `Bearer ${staffToken}` } : {}),
+      },
       body: JSON.stringify({ asset }),
     })
       .then((res) => (res.ok ? res.json() : null))
@@ -358,7 +399,10 @@ export function App() {
       logs: INITIAL_LOGS,
     });
     localStorage.removeItem(STORAGE_KEY);
-    fetch('/api/reset', { method: 'POST' }).catch(() => {});
+    fetch('/api/reset', {
+      method: 'POST',
+      headers: staffToken ? { Authorization: `Bearer ${staffToken}` } : {},
+    }).catch(() => {});
     showToast('Reset to verified Williamsburg Fate HOA baseline data');
   };
 
@@ -465,6 +509,21 @@ export function App() {
           >
             Open Google Earth 3D <ExternalLink className="w-3.5 h-3.5" />
           </a>
+          {role === 'hoa' && !staffToken ? (
+            <button
+              onClick={() => setAuthModalOpen(true)}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/6 hover:bg-white/12 text-emerald-100/75 font-semibold transition cursor-pointer"
+            >
+              <Lock className="w-3 h-3" /> Staff Sign In
+            </button>
+          ) : (
+            <button
+              onClick={handleSignOut}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-100 font-semibold transition cursor-pointer"
+            >
+              <LogOut className="w-3 h-3" /> Sign Out Staff
+            </button>
+          )}
         </div>
       </aside>
 
@@ -504,45 +563,53 @@ export function App() {
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Role Quick Switch */}
-              <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
-                {(
-                  [
-                    ['admin', 'Admin'],
-                    ['provider', 'Provider'],
-                    ['hoa', 'HOA Link'],
-                  ] as const
-                ).map(([r, label]) => (
+              {staffToken && (
+                <>
+                  <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
+                    {(
+                      [
+                        ['admin', 'Admin'],
+                        ['provider', 'Crew'],
+                        ['hoa', 'HOA View'],
+                      ] as const
+                    ).map(([r, label]) => (
+                      <button
+                        key={r}
+                        onClick={() => switchRole(r)}
+                        className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+                          role === r
+                            ? 'bg-white text-slate-900 shadow-xs font-bold'
+                            : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                   <button
-                    key={r}
-                    onClick={() => switchRole(r)}
-                    className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                      role === r
-                        ? 'bg-white text-slate-900 shadow-xs font-bold'
-                        : 'text-slate-500 hover:text-slate-800'
-                    }`}
+                    onClick={() => setShareOpen(true)}
+                    className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer min-h-[38px] sm:min-h-0"
+                    aria-label="Share Links"
                   >
-                    {label}
+                    <Share2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                    <span className="hidden sm:inline">Admin Tools</span>
                   </button>
-                ))}
-              </div>
+                </>
+              )}
 
-              <button
-                onClick={() => setShareOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer min-h-[38px] sm:min-h-0"
-                aria-label="Share Links"
-              >
-                <Share2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-                <span className="hidden sm:inline">Share Links</span>
-              </button>
-
-              {role !== 'hoa' && (
+              {role !== 'hoa' && staffToken && (
                 <button
                   onClick={() => setLogModal({ open: true, asset: null, meter: null })}
                   className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0b221e] text-white hover:bg-[#163f38] transition cursor-pointer"
                 >
                   <ClipboardPlus className="w-3.5 h-3.5" /> Log Service
                 </button>
+              )}
+
+              {!staffToken && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+                  <Eye className="w-3 h-3" /> Read-Only Sample
+                </span>
               )}
             </div>
           </div>
@@ -553,26 +620,26 @@ export function App() {
           {/* KPI OVERVIEW */}
           {activeTab === 'overview' && (
             <>
-              {/* Alert Strip */}
-              {(capMeters.length > 0 || alertMeters.length > 0) && (
-                <div className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-start gap-2.5 text-xs text-red-900">
-                    <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold">
-                        Water Governance Alert: {capMeters.map((m) => m.code).join(', ')} exceeded 100,000 gal cycle cap
-                      </span>{' '}
-                      · {alertMeters.length} total meter(s) at or above the 80,000 gal warning threshold. Phase 3C plat gap also open.
-                    </div>
+              {/* Pre-Start Proof Sample Banner */}
+              <div className="rounded-2xl bg-[#0b221e] text-white border border-emerald-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5 text-xs">
+                  <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-bold text-emerald-200">
+                      ILLUSTRATIVE PRE-START PROOF SAMPLE — {PROVIDER_INFO.companyName}
+                    </span>
+                    <p className="text-emerald-100/80 text-[11px] mt-0.5">
+                      Contract term begins <strong>March 1, 2027 (Cycle 0 of 36)</strong>. No live service history or meter alerts exist prior to kickoff. Route official inquiries through <strong>rfp@</strong> only.
+                    </p>
                   </div>
-                  <button
-                    onClick={() => setActiveTab('water')}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white hover:bg-red-700 cursor-pointer"
-                  >
-                    Inspect Meters
-                  </button>
                 </div>
-              )}
+                <button
+                  onClick={() => setActiveTab('scope')}
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 cursor-pointer shrink-0"
+                >
+                  View 90-Day Plan
+                </button>
+              </div>
 
               {/* KPI Cards */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -1181,33 +1248,45 @@ export function App() {
               ))}
             </div>
 
-            <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                Switch Role View
+            {staffToken ? (
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Staff View Mode
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                  {(
+                    [
+                      ['admin', 'Admin'],
+                      ['provider', 'Crew'],
+                      ['hoa', 'HOA View'],
+                    ] as const
+                  ).map(([r, label]) => (
+                    <button
+                      key={r}
+                      onClick={() => {
+                        switchRole(r);
+                        setMobileMoreOpen(false);
+                      }}
+                      className={`py-2 rounded-lg text-xs font-bold transition ${
+                        role === r ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                {(
-                  [
-                    ['admin', 'Admin'],
-                    ['provider', 'Provider'],
-                    ['hoa', 'HOA Link'],
-                  ] as const
-                ).map(([r, label]) => (
-                  <button
-                    key={r}
-                    onClick={() => {
-                      switchRole(r);
-                      setMobileMoreOpen(false);
-                    }}
-                    className={`py-2 rounded-lg text-xs font-bold transition ${
-                      role === r ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            ) : (
+              <button
+                onClick={() => {
+                  setMobileMoreOpen(false);
+                  setAuthModalOpen(true);
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold"
+              >
+                <Lock className="w-3.5 h-3.5" /> Harrison Staff Sign In
+              </button>
+            )}
 
             <a
               href={googleEarthUrl(MAP_CENTER[0], MAP_CENTER[1], 1500)}
@@ -1361,9 +1440,9 @@ export function App() {
         meter={logModal.meter}
         allAssets={state.assets}
         allMeters={state.meters}
-        defaultProvider="Trinity Valley Grounds & Irrigation LLC"
-        defaultTech="Marcus Reyes"
-        defaultLicense="TX LI #24819"
+        defaultProvider={PROVIDER_INFO.companyName}
+        defaultTech=""
+        defaultLicense=""
         onSubmitLog={handleSaveLog}
       />
 
@@ -1383,6 +1462,12 @@ export function App() {
         nextCode={`GPS-${state.assets.length + 1}`}
         onClose={() => setDropPin((p) => ({ ...p, open: false }))}
         onSave={handleSaveNewPin}
+      />
+
+      <StaffAuthModal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onAuthenticated={handleAuthenticated}
       />
 
       {/* Toast */}

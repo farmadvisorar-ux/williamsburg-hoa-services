@@ -85,7 +85,7 @@ export function WaterTrackerView({
               Current Cycle Gallons vs. 80k Warning & 100k Cap
             </h3>
             <p className="text-xs text-slate-500">
-              Cycle 34 snapshot · Weekly read window: Apr–Oct
+              Pre-start baseline (Cycle 0 of 36) · Term begins Mar 1, 2027 · Weekly read window: Apr–Oct
             </p>
           </div>
           <div className="flex items-center gap-4 text-[11px] font-semibold">
