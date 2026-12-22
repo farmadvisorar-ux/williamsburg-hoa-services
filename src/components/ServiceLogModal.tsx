@@ -65,7 +65,6 @@ export function ServiceLogModal({
   const [status, setStatus] = useState<ServiceLog['status']>('completed');
   const [providerName, setProviderName] = useState(defaultProvider);
   const [technician, setTechnician] = useState(defaultTech);
-  const [licenseNumber, setLicenseNumber] = useState(defaultLicense);
   const [notes, setNotes] = useState('');
   const [cycleNumber, setCycleNumber] = useState(34);
   const [newDial, setNewDial] = useState<string>(
@@ -149,8 +148,8 @@ export function ServiceLogModal({
         serviceClass,
         crewSize,
         providerName: providerName.trim() || 'Service Provider',
-        technician: technician.trim() || 'Field Tech',
-        licenseNumber: licenseNumber.trim() || 'TDA / TX LI On File',
+        technician: technician.trim() || 'Harrison Crew Lead',
+        licenseNumber: defaultLicense || 'On file',
         status: finalStatus,
         cycleNumber,
         notes:
@@ -380,18 +379,7 @@ export function ServiceLogModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
-                TDA / Irrigation License #
-              </label>
-              <input
-                value={licenseNumber}
-                onChange={(e) => setLicenseNumber(e.target.value)}
-                required
-                className="w-full px-2.5 py-2 text-xs font-mono-num bg-slate-50 border border-slate-200 rounded-xl"
-              />
-            </div>
+          <div className="grid grid-cols-1 gap-2.5">
             <div>
               <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
                 Product & Rate (if chemical / fert)

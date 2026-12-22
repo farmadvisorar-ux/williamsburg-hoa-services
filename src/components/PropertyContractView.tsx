@@ -373,7 +373,7 @@ export function PropertyContractView({
         </div>
       </div>
 
-      {/* Service Provider Contact, Licenses & RFP Routing */}
+      {/* Service Provider Contact & RFP Routing */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
           <div>
@@ -381,7 +381,7 @@ export function PropertyContractView({
               {PROVIDER_INFO.companyName}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Official Contact, Licensing & RFP No-Contact Routing
+              Official Contact & RFP No-Contact Routing
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">
@@ -389,7 +389,7 @@ export function PropertyContractView({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
             <div className="text-[10px] font-bold uppercase text-slate-400">Primary Contact</div>
             <div className="font-semibold text-slate-800 mt-1">{PROVIDER_INFO.contactName}</div>
@@ -401,14 +401,6 @@ export function PropertyContractView({
           <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
             <div className="text-[10px] font-bold uppercase text-slate-400">Email</div>
             <div className="font-mono-num font-semibold text-slate-800 mt-1">{PROVIDER_INFO.email}</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 sm:col-span-2 lg:col-span-1">
-            <div className="text-[10px] font-bold uppercase text-slate-400">TDA Applicator License</div>
-            <div className="font-semibold text-slate-800 mt-1">{PROVIDER_INFO.tdaLicense}</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 sm:col-span-2 lg:col-span-2">
-            <div className="text-[10px] font-bold uppercase text-slate-400">TX Licensed Irrigator (LI)</div>
-            <div className="font-semibold text-slate-800 mt-1">{PROVIDER_INFO.irrigatorsLicense}</div>
           </div>
         </div>
 

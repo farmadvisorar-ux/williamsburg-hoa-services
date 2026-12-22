@@ -14,8 +14,6 @@ export const PROVIDER_INFO = {
   email: '[Email — Confirm]',
   rfpRoutingNote:
     'For official RFP review only — route all communications through the designated rfp@ channel per HOA no-contact rules.',
-  tdaLicense: '[TDA Applicator License # & Holder — Confirm]',
-  irrigatorsLicense: '[TX Licensed Irrigator (LI) # & Holder — Confirm]',
 };
 
 export const CONTRACT_PROFILE: ContractProfile = {
@@ -697,7 +695,7 @@ export const INITIAL_LOGS: ServiceLog[] = [
     crewSize: 6,
     providerName: 'Harrison Landscape and Renovation LLC',
     technician: 'Harrison Crew Lead (Pre-Start)',
-    licenseNumber: 'TDA / LI — Confirm # on kickoff',
+    licenseNumber: 'On file',
     timestamp: '2027-02-15T14:00:00Z',
     status: 'pending_review',
     cycleNumber: 0,
