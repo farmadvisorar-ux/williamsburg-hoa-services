@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Map as MapIcon,
   MapPin,
+  MoreHorizontal,
   Printer,
   Share2,
   ShieldAlert,
@@ -102,6 +103,7 @@ export function App() {
     meter: WaterMeter | null;
   }>({ open: false, asset: null, meter: null });
   const [shareOpen, setShareOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [dropPin, setDropPin] = useState<{ open: boolean; lat: number; lng: number }>({
     open: false,
     lat: MAP_CENTER[0],
@@ -469,35 +471,39 @@ export function App() {
       {/* Main Content */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 sm:px-6 py-3">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
+        <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-3.5 sm:px-6 py-2.5 sm:py-3 pt-safe">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
                   {navItems.find((n) => n.id === activeTab)?.label}
                 </h1>
                 {liveSynced && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live Sync
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="hidden xs:inline sm:inline">Live</span>
                   </span>
                 )}
                 {role === 'hoa' && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
                     <Eye className="w-3 h-3" /> Read-Only
                   </span>
                 )}
                 {role === 'provider' && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
-                    <Wrench className="w-3 h-3" /> Provider Mode
+                  <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 shrink-0">
+                    <Wrench className="w-3 h-3" /> Provider
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500 truncate">
+              <p className="text-[11px] text-slate-500 truncate hidden sm:block">
                 {CONTRACT_PROFILE.hoaName} · {CONTRACT_PROFILE.address}, {CONTRACT_PROFILE.cityStateZip}
+              </p>
+              <p className="text-[10px] text-slate-500 truncate sm:hidden">
+                Williamsburg Fate HOA · {role === 'hoa' ? 'Read-Only' : role === 'provider' ? 'Field Crew' : 'Admin'}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Role Quick Switch */}
               <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
                 {(
@@ -523,15 +529,17 @@ export function App() {
 
               <button
                 onClick={() => setShareOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer min-h-[38px] sm:min-h-0"
+                aria-label="Share Links"
               >
-                <Share2 className="w-3.5 h-3.5" /> Share Links
+                <Share2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <span className="hidden sm:inline">Share Links</span>
               </button>
 
               {role !== 'hoa' && (
                 <button
                   onClick={() => setLogModal({ open: true, asset: null, meter: null })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0b221e] text-white hover:bg-[#163f38] transition cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0b221e] text-white hover:bg-[#163f38] transition cursor-pointer"
                 >
                   <ClipboardPlus className="w-3.5 h-3.5" /> Log Service
                 </button>
@@ -777,12 +785,12 @@ export function App() {
                     20 planted entry monuments/islands, HQ, arterial gateways, and phase common areas
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-0.5">
                   {['all', 'monument', 'issues', 'I-30 / FM 551', 'Gettysburg Blvd', 'Bassett Hall', 'Charleston', 'Pleasant Hill'].map((f) => (
                     <button
                       key={f}
                       onClick={() => setAssetFilter(f)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                      className={`shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                         assetFilter === f
                           ? 'bg-[#0b221e] text-white'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -794,7 +802,72 @@ export function App() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-slate-100">
+                {displayedAssets.map((a) => (
+                  <div key={a.id} className="p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-900">
+                            {a.code}
+                          </span>
+                          <span className="text-[11px] text-slate-500 truncate">
+                            {a.corridor} · Ph {a.phase}
+                          </span>
+                        </div>
+                        <div className="font-bold text-xs text-slate-900 mt-1">{a.name}</div>
+                      </div>
+                      <span
+                        className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          a.status === 'critical' || a.status === 'gap'
+                            ? 'bg-red-100 text-red-700'
+                            : a.status === 'warning'
+                              ? 'bg-amber-100 text-amber-800'
+                              : a.status === 'due'
+                                ? 'bg-sky-100 text-sky-700'
+                                : 'bg-emerald-100 text-emerald-700'
+                        }`}
+                      >
+                        {a.status === 'gap' ? 'Plat Gap' : a.status}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 line-clamp-2">{a.notes}</p>
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <span className="font-mono-num text-[10px] text-slate-400">
+                        {a.lat.toFixed(4)}, {a.lng.toFixed(4)}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleJumpToMap(a.lat, a.lng)}
+                          className="px-3 py-1.5 rounded-lg bg-slate-100 font-semibold text-xs text-slate-700 cursor-pointer"
+                        >
+                          Map
+                        </button>
+                        <a
+                          href={googleEarthUrl(a.lat, a.lng, 260)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-50 font-semibold text-xs text-emerald-800"
+                        >
+                          Earth ↗
+                        </a>
+                        {role !== 'hoa' && (
+                          <button
+                            onClick={() => setLogModal({ open: true, asset: a, meter: null })}
+                            className="px-3 py-1.5 rounded-lg bg-[#0b221e] font-bold text-xs text-white cursor-pointer"
+                          >
+                            Log
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">
@@ -1023,24 +1096,130 @@ export function App() {
         </main>
       </div>
 
-      {/* Mobile Bottom Nav */}
-      <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 flex items-center justify-around px-1 py-1.5">
-        {navItems.slice(0, 5).map((item) => {
+      {/* Mobile Floating Quick Log Button */}
+      {role !== 'hoa' && (
+        <button
+          onClick={() => setLogModal({ open: true, asset: null, meter: null })}
+          className="no-print lg:hidden fixed right-4 bottom-20 z-40 inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-[#0b221e] text-white text-xs font-extrabold shadow-xl border border-emerald-400/30 active:scale-95 transition cursor-pointer"
+          aria-label="Quick GPS Log"
+        >
+          <ClipboardPlus className="w-4 h-4 text-emerald-300" />
+          Log
+        </button>
+      )}
+
+      {/* Mobile Bottom Nav (All 7 tabs reachable) */}
+      <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 flex items-center justify-around px-1 pt-1.5 pb-safe">
+        {navItems.slice(0, 4).map((item) => {
           const active = activeTab === item.id;
           return (
             <button
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold transition ${
+              onClick={() => {
+                setActiveTab(item.id);
+                setMobileMoreOpen(false);
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 min-w-[58px] min-h-[44px] px-2 py-1 rounded-xl text-[10px] font-bold transition ${
                 active ? 'text-[#0b221e] bg-emerald-50' : 'text-slate-500'
               }`}
             >
               {item.icon}
-              <span>{item.label.split(' ')[0]}</span>
+              <span>{item.id === 'map' ? 'Map' : item.id === 'water' ? 'Water' : item.id === 'scope' ? 'Scope' : 'Home'}</span>
             </button>
           );
         })}
+        <button
+          onClick={() => setMobileMoreOpen((v) => !v)}
+          className={`flex flex-col items-center justify-center gap-0.5 min-w-[58px] min-h-[44px] px-2 py-1 rounded-xl text-[10px] font-bold transition ${
+            mobileMoreOpen || ['assets', 'logs', 'contract'].includes(activeTab)
+              ? 'text-[#0b221e] bg-emerald-50'
+              : 'text-slate-500'
+          }`}
+        >
+          <MoreHorizontal className="w-4 h-4" />
+          <span>More</span>
+        </button>
       </nav>
+
+      {/* Mobile More Bottom Sheet */}
+      {mobileMoreOpen && (
+        <div
+          className="no-print lg:hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-end"
+          onClick={() => setMobileMoreOpen(false)}
+        >
+          <div
+            className="w-full bg-white rounded-t-3xl p-5 pb-safe space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="text-sm font-extrabold text-slate-900">More Views & Controls</div>
+              <button
+                onClick={() => setMobileMoreOpen(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              {navItems.slice(4).map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    setMobileMoreOpen(false);
+                  }}
+                  className={`flex flex-col items-center gap-1.5 p-3 rounded-2xl border text-[11px] font-bold ${
+                    activeTab === item.id
+                      ? 'bg-emerald-50 border-emerald-300 text-[#0b221e]'
+                      : 'bg-slate-50 border-slate-200 text-slate-700'
+                  }`}
+                >
+                  {item.icon}
+                  <span className="text-center leading-tight">{item.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                Switch Role View
+              </div>
+              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                {(
+                  [
+                    ['admin', 'Admin'],
+                    ['provider', 'Provider'],
+                    ['hoa', 'HOA Link'],
+                  ] as const
+                ).map(([r, label]) => (
+                  <button
+                    key={r}
+                    onClick={() => {
+                      switchRole(r);
+                      setMobileMoreOpen(false);
+                    }}
+                    className={`py-2 rounded-lg text-xs font-bold transition ${
+                      role === r ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href={googleEarthUrl(MAP_CENTER[0], MAP_CENTER[1], 1500)}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#0b221e] text-emerald-200 text-xs font-bold"
+            >
+              Open Google Earth 3D <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* Asset Detail Slide-Over */}
       {selectedAsset && (

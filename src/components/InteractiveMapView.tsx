@@ -392,8 +392,8 @@ export function InteractiveMapView({
   return (
     <div className="flex flex-col gap-3">
       {/* Toolbar */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-2.5 sm:p-3 flex flex-col gap-2.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           {(
             [
               ['all', `All (${assets.length + meters.length})`],
@@ -406,7 +406,7 @@ export function InteractiveMapView({
             <button
               key={key}
               onClick={() => setFilter(key)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              className={`shrink-0 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                 filter === key
                   ? 'bg-[#0b221e] text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -419,45 +419,45 @@ export function InteractiveMapView({
 
         <div className="flex flex-wrap items-center gap-2">
           {!compact && (
-            <div className="relative">
+            <div className="relative flex-1 min-w-[180px] sm:flex-none">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Find street, M-16, WTR-06…"
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl w-44 sm:w-52 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+                className="pl-8 pr-3 py-2 sm:py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl w-full sm:w-52 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
               />
             </div>
           )}
 
           <button
             onClick={handleLocateMe}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition cursor-pointer"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition cursor-pointer whitespace-nowrap"
           >
             <Crosshair className="w-3.5 h-3.5" />
-            GPS Locate Me
+            GPS Locate
           </button>
 
           <button
             onClick={resetToCommunity}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
             title="Center on Williamsburg Fate, TX"
           >
             <Compass className="w-3.5 h-3.5" />
-            Center
+            <span className="hidden sm:inline">Center</span>
           </button>
 
           {role !== 'hoa' && (
             <button
               onClick={() => setPinDropMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                 pinDropMode
                   ? 'bg-amber-500 text-white shadow-sm animate-pulse'
                   : 'bg-emerald-600 text-white hover:bg-emerald-700'
               }`}
             >
               <Plus className="w-3.5 h-3.5" />
-              {pinDropMode ? 'Click Map to Drop Pin…' : 'Drop GPS Pin'}
+              {pinDropMode ? 'Tap Map…' : 'Drop Pin'}
             </button>
           )}
 
@@ -465,10 +465,10 @@ export function InteractiveMapView({
             href={googleEarthUrl(MAP_CENTER[0], MAP_CENTER[1], 1450)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0b221e] text-emerald-200 hover:bg-[#133630] transition"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-[#0b221e] text-emerald-200 hover:bg-[#133630] transition whitespace-nowrap"
           >
             <Navigation className="w-3.5 h-3.5" />
-            Google Earth 3D
+            Earth 3D
             <ExternalLink className="w-3 h-3 opacity-80" />
           </a>
         </div>
@@ -497,7 +497,11 @@ export function InteractiveMapView({
       <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-[#0d1f1b]">
         <div
           ref={containerRef}
-          className={compact ? 'h-[360px] w-full' : 'h-[540px] lg:h-[620px] w-full'}
+          className={
+            compact
+              ? 'h-[300px] sm:h-[360px] w-full'
+              : 'h-[58vh] min-h-[360px] max-h-[580px] lg:h-[620px] lg:max-h-none w-full'
+          }
         />
 
         {/* Layer Switcher Overlay */}
@@ -547,9 +551,9 @@ export function InteractiveMapView({
       </div>
 
       {/* Quick Corridor Jump Chips */}
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-slate-500 font-semibold mr-1 inline-flex items-center gap-1">
-          <Droplets className="w-3.5 h-3.5" /> Jump to:
+      <div className="flex items-center gap-1.5 text-xs overflow-x-auto no-scrollbar pb-0.5">
+        <span className="shrink-0 text-slate-500 font-semibold mr-1 inline-flex items-center gap-1">
+          <Droplets className="w-3.5 h-3.5" /> Jump:
         </span>
         {[
           { label: 'Clubhouse (100 Williamsburg)', lat: 32.927586, lng: -96.376438 },
@@ -563,7 +567,7 @@ export function InteractiveMapView({
           <button
             key={j.label}
             onClick={() => mapRef.current?.flyTo([j.lat, j.lng], 17, { duration: 0.7 })}
-            className={`px-2.5 py-1 rounded-lg font-medium border transition cursor-pointer inline-flex items-center gap-1 ${
+            className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 sm:py-1 rounded-lg font-medium border transition cursor-pointer inline-flex items-center gap-1 ${
               j.warn
                 ? 'bg-red-50 border-red-200 text-red-700 hover:bg-red-100'
                 : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400 hover:text-emerald-800'

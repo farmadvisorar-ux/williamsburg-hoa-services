@@ -257,12 +257,12 @@ export function OperationsScopeView() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-0.5">
             {['all', 'Class A', 'Class B', 'Class C', 'Class D', 'All Classes'].map((f) => (
               <button
                 key={f}
                 onClick={() => setClassFilter(f)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                   classFilter === f
                     ? 'bg-[#0b221e] text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -274,7 +274,31 @@ export function OperationsScopeView() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredScope.map((item) => (
+            <div key={item.line} className="p-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-900">
+                    {item.line}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800">
+                    {item.serviceClass}
+                  </span>
+                </div>
+                <span className="font-mono-num text-sm font-extrabold text-emerald-700">
+                  {item.annualQty} <span className="text-[10px] text-slate-400 font-semibold">{item.unit}</span>
+                </span>
+              </div>
+              <div className="text-xs font-bold text-slate-900">{item.service}</div>
+              <p className="text-[11px] text-slate-600 leading-relaxed">{item.notes}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">

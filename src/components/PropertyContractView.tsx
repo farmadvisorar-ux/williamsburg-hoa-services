@@ -179,7 +179,52 @@ export function PropertyContractView({
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {phases.map((ph) => {
+            const center = ph.polygon
+              ? [
+                  ph.polygon.reduce((a, p) => a + p[0], 0) / ph.polygon.length,
+                  ph.polygon.reduce((a, p) => a + p[1], 0) / ph.polygon.length,
+                ]
+              : MAP_CENTER;
+            return (
+              <div key={ph.id} className="p-4 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="font-bold text-xs text-slate-900">{ph.name}</div>
+                  {ph.verification === 'verified' ? (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] shrink-0">
+                      <CheckCircle2 className="w-3 h-3" /> Verified
+                    </span>
+                  ) : ph.verification === 'gap' ? (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px] shrink-0">
+                      <ShieldAlert className="w-3 h-3" /> No Plat
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px] shrink-0">
+                      <AlertTriangle className="w-3 h-3" /> Unverified
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-600">{ph.summary}</p>
+                <div className="flex items-center justify-between gap-2 text-[11px] pt-1">
+                  <span className="font-mono-num font-bold text-slate-800">
+                    {ph.lots !== null ? `${formatNumber(ph.lots)} lots` : 'Lots TBD'} · {ph.acres !== null ? `${ph.acres} ac` : 'Acres TBD'}
+                  </span>
+                  <button
+                    onClick={() => onJumpToMap(center[0], center[1])}
+                    className="px-3 py-1.5 rounded-lg bg-slate-100 text-emerald-800 font-bold cursor-pointer"
+                  >
+                    Zoom Map
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">

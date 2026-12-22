@@ -10,9 +10,16 @@
   color-scheme: light;
 }
 
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: #f4f6f3;
+  overscroll-behavior-y: none;
 }
 
 .font-mono-num {
@@ -20,11 +27,38 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Prevent iOS Safari zoom when focusing form controls */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Hide horizontal scrollbar on mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* iPhone safe-area helpers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.625rem, env(safe-area-inset-top));
+}
+
 /* Crisp Leaflet overrides */
 .leaflet-container {
   font-family: var(--font-sans);
   background: #0d1f1b;
   z-index: 1;
+  touch-action: pan-x pan-y;
 }
 
 .leaflet-popup-content-wrapper {
@@ -36,7 +70,8 @@ body {
 
 .leaflet-popup-content {
   margin: 0;
-  min-width: 240px;
+  min-width: 230px;
+  max-width: 82vw;
 }
 
 .wfh-pin {

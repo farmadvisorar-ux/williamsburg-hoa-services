@@ -480,21 +480,21 @@ export function ServiceLogModal({
             )}
           </div>
 
-          <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-100">
+          <div className="sticky bottom-0 -mx-5 -mb-5 px-5 py-3 pb-safe bg-white/95 backdrop-blur flex items-center justify-between gap-3 border-t border-slate-100">
             <span className="text-[11px] text-slate-500 inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Audited timestamp
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> GPS audited
             </span>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+                className="px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#0b221e] text-white hover:bg-[#153c35] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-[#0b221e] text-white hover:bg-[#153c35] cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" /> Save Verified Log
               </button>
