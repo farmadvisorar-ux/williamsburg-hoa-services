@@ -1,6 +1,6 @@
 import seedData from '../../server/seed.json';
 
-const KV_KEY = 'williamsburg_hoa_state_v2';
+const KV_KEY = 'williamsburg_hoa_state_v3';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {

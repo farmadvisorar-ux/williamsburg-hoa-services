@@ -66,10 +66,10 @@ export function OperationsScopeView({ readOnly = false }: OperationsScopeViewPro
               Operational Scope, Standards & Transition Plan
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              6-Man Crew · 4-Day Cycle · Classes A, B, C & D
+              Crew Lead + 4 · 4-Day Cycle · Classes A, B, C & D
             </h2>
             <p className="text-emerald-100/80 text-sm mt-1.5 leading-relaxed">
-              Full horticultural, chemical/fertilization, pruning, storm response, and GPS verification scope tracked live on the <strong>Harrison job tracker</strong>.
+              Chemical applications by a TDA-licensed pesticide applicator; irrigation overseen by a Texas Licensed Irrigator. Licence copies available on request.
             </p>
           </div>
           <div className="flex gap-3">
@@ -78,16 +78,16 @@ export function OperationsScopeView({ readOnly = false }: OperationsScopeViewPro
                 Full Cycle
               </div>
               <div className="text-xl font-extrabold font-mono-num mt-0.5">4 Days</div>
-              <div className="text-[11px] text-emerald-200/70">6-man crew</div>
+              <div className="text-[11px] text-emerald-200/70">Crew Lead + 4</div>
             </div>
             <div className="bg-white/10 rounded-xl px-4 py-3 border border-white/15">
               <div className="text-[10px] uppercase tracking-wider text-emerald-200/80 font-bold">
                 Transition
               </div>
-              <div className="text-xl font-extrabold font-mono-num mt-0.5">
-                {completedActions}/{totalActions}
+              <div className="text-sm font-extrabold mt-1">
+                {readOnly ? 'Begins at transition' : `${completedActions} of ${totalActions} complete`}
               </div>
-              <div className="text-[11px] text-emerald-200/70">tasks checked</div>
+              <div className="text-[11px] text-emerald-200/70">90-day checklist</div>
             </div>
           </div>
         </div>
@@ -366,7 +366,7 @@ export function OperationsScopeView({ readOnly = false }: OperationsScopeViewPro
             </div>
           </div>
           <span className="font-mono-num text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-            {completedActions} of {totalActions} complete
+            {readOnly ? 'Begins at transition' : `${completedActions} of ${totalActions} complete`}
           </span>
         </div>
 

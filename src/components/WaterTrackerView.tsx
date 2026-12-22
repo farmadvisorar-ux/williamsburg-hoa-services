@@ -2,7 +2,6 @@ import React from 'react';
 import {
   AlertTriangle,
   CalendarClock,
-  CheckCircle2,
   Droplets,
   ExternalLink,
   Gauge,
@@ -10,7 +9,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import type { RoleMode, WaterMeter } from '../types';
-import { formatNumber, formatShortDate, googleEarthUrl } from '../utils/geo';
+import { formatNumber, googleEarthUrl } from '../utils/geo';
 
 interface WaterTrackerViewProps {
   meters: WaterMeter[];
@@ -25,14 +24,14 @@ export function WaterTrackerView({
   onLogMeter,
   onJumpToMap,
 }: WaterTrackerViewProps) {
-  const totalGallons = meters.reduce((acc, m) => acc + m.cycleGallons, 0);
-  const warningMeters = meters.filter(
+  const activeMeters = meters.filter((m) => m.code !== 'WTR-08');
+  const warningMeters = activeMeters.filter(
     (m) => m.cycleGallons >= m.warningThreshold && m.cycleGallons < m.capLimit
   );
-  const exceededMeters = meters.filter((m) => m.cycleGallons >= m.capLimit);
+  const exceededMeters = activeMeters.filter((m) => m.cycleGallons >= m.capLimit);
   const maxChartValue = Math.max(
     115000,
-    ...meters.map((m) => Math.round(m.cycleGallons * 1.12))
+    ...activeMeters.map((m) => Math.round(m.cycleGallons * 1.12))
   );
 
   return (
@@ -43,49 +42,47 @@ export function WaterTrackerView({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-xs font-semibold mb-3">
               <Droplets className="w-3.5 h-3.5" />
-              Water Use Accountability & Cap Compliance
+              Water Use Governance Framework
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              100,000 gal / meter / cycle cap · 80,000 gal early warning
+              Meter framework preview — baseline readings established during transition audit, before Mar 1, 2027 start.
             </h2>
             <p className="text-emerald-100/80 text-sm mt-1.5 leading-relaxed">
-              Licensed irrigation firm is accountable for performance and water conservation. Weekly meter reads are mandatory <strong>April–October</strong>; any meter crossing 80,000 gal triggers immediate inspection before hitting the 100,000 gal hard ceiling.
+              100,000 gal / meter / cycle cap · 80,000 gal early warning threshold · Weekly meter reads Apr–Oct. Chemical applications by a TDA-licensed pesticide applicator; irrigation overseen by a Texas Licensed Irrigator. Licence copies available on request.
             </p>
           </div>
           <div className="flex gap-3">
             <div className="bg-white/10 backdrop-blur rounded-xl px-4 py-3 border border-white/15">
               <div className="text-[11px] uppercase tracking-wider text-emerald-200/80 font-semibold">
-                Total Cycle Use
+                Corridor Meters
               </div>
               <div className="text-xl font-extrabold font-mono-num mt-0.5">
-                {formatNumber(totalGallons)}
+                {activeMeters.length}
               </div>
-              <div className="text-[11px] text-emerald-200/70">gal across {meters.length} meters</div>
+              <div className="text-[11px] text-emerald-200/70">Cycle 0 of 36</div>
             </div>
             <div className="bg-white/10 backdrop-blur rounded-xl px-4 py-3 border border-white/15">
-              <div className="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">
-                Active Alerts
+              <div className="text-[11px] uppercase tracking-wider text-emerald-200/80 font-semibold">
+                Baseline Status
               </div>
-              <div className="text-xl font-extrabold font-mono-num mt-0.5 text-amber-300">
-                {warningMeters.length + exceededMeters.length}
+              <div className="text-sm font-extrabold mt-1 text-emerald-200">
+                Transition Audit
               </div>
-              <div className="text-[11px] text-emerald-200/70">
-                {exceededMeters.length} over cap · {warningMeters.length} warn
-              </div>
+              <div className="text-[11px] text-emerald-200/70">Starts Mar 1, 2027</div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* SVG Comparison Chart */}
+      {/* Threshold Framework Chart */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h3 className="text-sm font-bold text-slate-900">
-              Current Cycle Gallons vs. 80k Warning & 100k Cap
+              Corridor Meter Threshold Preview (Cycle 0 of 36)
             </h3>
             <p className="text-xs text-slate-500">
-              Pre-start baseline (Cycle 0 of 36) · Term begins Mar 1, 2027 · Weekly read window: Apr–Oct
+              Baseline pending transition audit · Weekly read window: Apr–Oct
             </p>
           </div>
           <div className="flex items-center gap-4 text-[11px] font-semibold">
@@ -98,69 +95,64 @@ export function WaterTrackerView({
           </div>
         </div>
 
-        <div className="relative pt-2 pb-1">
-          <div className="space-y-3">
-            {meters.map((meter) => {
-              const widthPct = Math.min(100, (meter.cycleGallons / maxChartValue) * 100);
-              const warnPct = (meter.warningThreshold / maxChartValue) * 100;
-              const capPct = (meter.capLimit / maxChartValue) * 100;
-              const isCap = meter.cycleGallons >= meter.capLimit;
-              const isWarn = meter.cycleGallons >= meter.warningThreshold && !isCap;
-              const barColor = isCap
-                ? 'bg-red-600'
-                : isWarn
-                  ? 'bg-amber-500'
-                  : meter.cycleGallons === 0
-                    ? 'bg-slate-300'
-                    : 'bg-emerald-600';
+        <div className="space-y-3">
+          {activeMeters.map((meter) => {
+            const hasRead = meter.currentReading > 0;
+            const widthPct = hasRead
+              ? Math.min(100, (meter.cycleGallons / maxChartValue) * 100)
+              : 0;
+            const warnPct = (meter.warningThreshold / maxChartValue) * 100;
+            const capPct = (meter.capLimit / maxChartValue) * 100;
+            const isCap = meter.cycleGallons >= meter.capLimit;
+            const isWarn = meter.cycleGallons >= meter.warningThreshold && !isCap;
+            const barColor = isCap ? 'bg-red-600' : isWarn ? 'bg-amber-500' : 'bg-emerald-600';
 
-              return (
-                <div key={meter.id} className="grid grid-cols-12 items-center gap-3">
-                  <div className="col-span-4 sm:col-span-3 flex items-center justify-between gap-2 min-w-0">
-                    <span className="font-mono-num text-xs font-bold text-slate-800 shrink-0">
-                      {meter.code}
-                    </span>
-                    <span className="text-[11px] text-slate-500 truncate hidden md:inline">
-                      {meter.corridor}
-                    </span>
-                  </div>
-                  <div className="col-span-5 sm:col-span-7 relative h-6 bg-slate-100 rounded-lg overflow-hidden">
-                    <div
-                      className={`h-full rounded-lg transition-all duration-500 ${barColor}`}
-                      style={{ width: `${widthPct}%` }}
-                    />
-                    {/* 80k warning line */}
-                    <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-amber-500/90"
-                      style={{ left: `${warnPct}%` }}
-                    />
-                    {/* 100k cap line */}
-                    <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-red-600"
-                      style={{ left: `${capPct}%` }}
-                    />
-                  </div>
-                  <div className="col-span-3 sm:col-span-2 text-right font-mono-num text-xs font-bold text-slate-800">
-                    <span className={isCap ? 'text-red-600' : isWarn ? 'text-amber-600' : ''}>
-                      {formatNumber(meter.cycleGallons)}
-                    </span>
-                    <span className="text-[10px] text-slate-400 font-medium hidden sm:inline"> gal</span>
-                  </div>
+            return (
+              <div key={meter.id} className="grid grid-cols-12 items-center gap-3">
+                <div className="col-span-4 sm:col-span-3 flex items-center justify-between gap-2 min-w-0">
+                  <span className="font-mono-num text-xs font-bold text-slate-800 shrink-0">
+                    {meter.code}
+                  </span>
+                  <span className="text-[11px] text-slate-500 truncate hidden md:inline">
+                    {meter.corridor}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+                <div className="col-span-5 sm:col-span-7 relative h-6 bg-slate-100 rounded-lg overflow-hidden">
+                  <div
+                    className={`h-full rounded-lg transition-all duration-500 ${barColor}`}
+                    style={{ width: `${widthPct}%` }}
+                  />
+                  <div
+                    className="absolute top-0 bottom-0 w-0.5 bg-amber-500/90"
+                    style={{ left: `${warnPct}%` }}
+                  />
+                  <div
+                    className="absolute top-0 bottom-0 w-0.5 bg-red-600"
+                    style={{ left: `${capPct}%` }}
+                  />
+                </div>
+                <div className="col-span-3 sm:col-span-2 text-right text-[11px] font-semibold text-slate-500">
+                  {hasRead ? `${formatNumber(meter.cycleGallons)} gal` : 'Audit pending'}
+                </div>
+              </div>
+            );
+          })}
         </div>
+        {(warningMeters.length > 0 || exceededMeters.length > 0) && (
+          <p className="text-xs text-amber-700 mt-3 font-semibold">
+            {exceededMeters.length} over cap · {warningMeters.length} at warning threshold
+          </p>
+        )}
       </div>
 
       {/* Meter Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {meters.map((meter) => {
+          const isReserve = meter.code === 'WTR-08';
+          const hasRead = meter.currentReading > 0;
           const pct = Math.round((meter.cycleGallons / meter.capLimit) * 100);
           const isCap = meter.cycleGallons >= meter.capLimit;
           const isWarn = meter.cycleGallons >= meter.warningThreshold && !isCap;
-          const isPendingPlat = meter.corridor === 'Phase 3C';
-          const isPreStart = !isPendingPlat && meter.currentReading === 0;
 
           return (
             <div
@@ -175,11 +167,15 @@ export function WaterTrackerView({
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">
                       {meter.code}
                     </span>
-                    {isCap ? (
+                    {isReserve ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                        Reserve — not counted in totals
+                      </span>
+                    ) : isCap ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
                         <ShieldAlert className="w-3 h-3" /> CAP EXCEEDED
                       </span>
@@ -187,17 +183,9 @@ export function WaterTrackerView({
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
                         <AlertTriangle className="w-3 h-3" /> 80K WARNING
                       </span>
-                    ) : isPendingPlat ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                        PENDING PLAT
-                      </span>
-                    ) : isPreStart ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
-                        PRE-START
-                      </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                        <CheckCircle2 className="w-3 h-3" /> COMPLIANT
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                        Baseline pending
                       </span>
                     )}
                   </div>
@@ -206,46 +194,34 @@ export function WaterTrackerView({
                     {meter.corridor} · Serves {meter.servedAssets.join(', ')}
                   </p>
                 </div>
-                <div className="text-right">
-                  <div
-                    className={`text-lg font-extrabold font-mono-num ${
-                      isCap ? 'text-red-600' : isWarn ? 'text-amber-600' : 'text-slate-900'
-                    }`}
-                  >
-                    {pct}%
+                {hasRead && (
+                  <div className="text-right">
+                    <div
+                      className={`text-lg font-extrabold font-mono-num ${
+                        isCap ? 'text-red-600' : isWarn ? 'text-amber-600' : 'text-slate-900'
+                      }`}
+                    >
+                      {pct}%
+                    </div>
+                    <div className="text-[10px] text-slate-400 font-semibold uppercase">of 100k cap</div>
                   </div>
-                  <div className="text-[10px] text-slate-400 font-semibold uppercase">of 100k cap</div>
-                </div>
+                )}
               </div>
 
-              <div className="mt-3 h-2.5 bg-slate-100 rounded-full overflow-hidden relative">
-                <div
-                  className={`h-full rounded-full ${
-                    isCap ? 'bg-red-600' : isWarn ? 'bg-amber-500' : 'bg-emerald-600'
-                  }`}
-                  style={{ width: `${Math.min(100, pct)}%` }}
-                />
-                <div className="absolute top-0 bottom-0 left-[80%] w-0.5 bg-slate-800/40" />
-              </div>
-
-              <div className="mt-3 grid grid-cols-3 gap-2 text-xs bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+              <div className="mt-3 grid grid-cols-2 gap-2 text-xs bg-slate-50 rounded-xl p-2.5 border border-slate-100">
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Cycle Gal</div>
-                  <div className="font-mono-num font-bold text-slate-900">
-                    {formatNumber(meter.cycleGallons)}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Last Dial</div>
-                  <div className="font-mono-num font-bold text-slate-900">
-                    {formatNumber(meter.currentReading)}
+                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Cycle Reading</div>
+                  <div className="font-semibold text-slate-800 mt-0.5">
+                    {hasRead
+                      ? `${formatNumber(meter.cycleGallons)} gal`
+                      : 'Baseline pending transition audit'}
                   </div>
                 </div>
                 <div>
                   <div className="text-[10px] text-slate-400 uppercase font-semibold">Cadence</div>
-                  <div className="font-semibold text-slate-700 inline-flex items-center gap-1">
+                  <div className="font-semibold text-slate-700 inline-flex items-center gap-1 mt-0.5">
                     <CalendarClock className="w-3 h-3 text-slate-400" />
-                    {meter.readCadence === 'weekly_apr_oct' ? 'Wk Apr–Oct' : 'Monthly'}
+                    {meter.readCadence === 'weekly_apr_oct' ? 'Weekly Apr–Oct' : 'Monthly Nov–Mar'}
                   </div>
                 </div>
               </div>
@@ -254,7 +230,7 @@ export function WaterTrackerView({
 
               <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] text-slate-400">
-                  Read {formatShortDate(meter.lastReadAt)} by {meter.lastReadBy}
+                  {isReserve ? 'Reserve slot — excluded from totals' : 'Baseline scheduled before Mar 1, 2027'}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button

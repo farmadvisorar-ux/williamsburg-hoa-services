@@ -52,7 +52,7 @@ import { StaffAuthModal } from './components/StaffAuthModal';
 
 type NavTab = 'overview' | 'map' | 'water' | 'scope' | 'assets' | 'logs' | 'contract';
 
-const STORAGE_KEY = 'williamsburg_fate_hoa_v2';
+const STORAGE_KEY = 'williamsburg_fate_hoa_v3';
 const AUTH_TOKEN_KEY = 'williamsburg_staff_token';
 const AUTH_ROLE_KEY = 'williamsburg_staff_role';
 
@@ -242,11 +242,7 @@ export function App() {
     [state.assets]
   );
   const alertMeters = useMemo(
-    () => state.meters.filter((m) => m.cycleGallons >= m.warningThreshold),
-    [state.meters]
-  );
-  const totalCycleGallons = useMemo(
-    () => state.meters.reduce((sum, m) => sum + m.cycleGallons, 0),
+    () => state.meters.filter((m) => m.code !== 'WTR-08' && m.cycleGallons >= m.warningThreshold),
     [state.meters]
   );
 
@@ -545,10 +541,10 @@ export function App() {
                 <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
                   {navItems.find((n) => n.id === activeTab)?.label}
                 </h1>
-                {liveSynced && staffToken && (
+                {liveSynced && staffToken && role !== 'hoa' && (
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Live Sync
+                    Sync Active
                   </span>
                 )}
                 {role === 'hoa' && (
@@ -615,8 +611,8 @@ export function App() {
               )}
 
               {!staffToken && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
-                  <Eye className="w-3 h-3" /> Read-Only Sample
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold whitespace-nowrap">
+                  <Eye className="w-3 h-3" /> HOA Read-Only Preview
                 </span>
               )}
             </div>
@@ -628,16 +624,16 @@ export function App() {
           {/* KPI OVERVIEW */}
           {activeTab === 'overview' && (
             <>
-              {/* Pre-Start Proof Sample Banner */}
+              {/* Pre-Start Preview Banner */}
               <div className="rounded-2xl bg-[#0b221e] text-white border border-emerald-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5 text-xs">
                   <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-emerald-200">
-                      ILLUSTRATIVE PRE-START PROOF SAMPLE — {PROVIDER_INFO.companyName}
+                      HOA Read-Only Preview — service begins Mar 1, 2027.
                     </span>
                     <p className="text-emerald-100/80 text-[11px] mt-0.5">
-                      Contract term begins <strong>March 1, 2027 (Cycle 0 of 36)</strong>. No live service history or meter alerts exist prior to kickoff. Route official inquiries through <strong>rfp@</strong> only.
+                      {PROVIDER_INFO.companyName} · Cycle 0 of 36 · Illustrative preview only. {PROVIDER_INFO.rfpRoutingNote}
                     </p>
                   </div>
                 </div>
@@ -659,7 +655,7 @@ export function App() {
                     {CONTRACT_PROFILE.commonAreaAcres} <span className="text-sm font-bold text-slate-500">ac</span>
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    36 cycles · Mar 2027–Feb 2030
+                    88.66 acres maintained per RFP scope · 36 annual cycles
                   </div>
                 </div>
 
@@ -677,25 +673,25 @@ export function App() {
 
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Cycle Water Use
+                    Meter Framework
                   </div>
-                  <div className="text-2xl font-extrabold font-mono-num text-slate-900 mt-1">
-                    {formatNumber(totalCycleGallons)}
+                  <div className="text-lg font-extrabold text-slate-900 mt-1 leading-tight">
+                    7 Corridor Meters
                   </div>
-                  <div className="text-[11px] text-amber-700 font-semibold mt-1">
-                    {alertMeters.length} meter(s) ≥80k warn · Weekly Apr–Oct
+                  <div className="text-[11px] text-sky-700 font-semibold mt-1">
+                    Baseline pending transition audit
                   </div>
                 </div>
 
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Data Gaps Flagged
+                    Contract Cycle
                   </div>
-                  <div className="text-2xl font-extrabold font-mono-num text-red-600 mt-1">
-                    2
+                  <div className="text-2xl font-extrabold font-mono-num text-slate-900 mt-1">
+                    0 / 36
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    Phase 3C plat · Total lots unverified
+                    Service begins Mar 1, 2027
                   </div>
                 </div>
               </div>
@@ -706,7 +702,7 @@ export function App() {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
                       <h2 className="text-sm font-extrabold text-slate-900">
-                        Live Satellite GIS & Google Earth Reference Map
+                        Satellite GIS & Google Earth Reference Map (Sample Baseline)
                       </h2>
                       <p className="text-xs text-slate-500">
                         100 Williamsburg Pkwy · I-30 Exit 73 / FM 551 · Gettysburg Blvd · Bassett Hall · Charleston · Pleasant Hill

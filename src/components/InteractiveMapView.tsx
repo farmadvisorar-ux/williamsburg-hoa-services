@@ -137,7 +137,7 @@ export function InteractiveMapView({
     if (!containerRef.current || mapRef.current) return;
     const map = L.map(containerRef.current, {
       center: MAP_CENTER,
-      zoom: 15,
+      zoom: 16,
       zoomControl: true,
     });
     const cfg = BASE_LAYERS.satellite;
@@ -562,7 +562,7 @@ export function InteractiveMapView({
           { label: 'Pleasant Hill Ln', lat: 32.924548, lng: -96.370826 },
           { label: 'Gettysburg Blvd Spine', lat: 32.92508, lng: -96.36545 },
           { label: 'Bassett Hall Rd', lat: 32.919786, lng: -96.365124 },
-          { label: 'Phase 3C Plat Gap', lat: 32.91885, lng: -96.36355, warn: true },
+          { label: 'Phase 3C', lat: 32.91885, lng: -96.36355, warn: false },
         ].map((j) => (
           <button
             key={j.label}

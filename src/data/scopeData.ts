@@ -23,22 +23,22 @@ export interface TransitionPhase {
 
 export const CREW_ROSTER: CrewAssignment[] = [
   {
-    role: '6-Man Service Crew',
-    crewSize: '6 crew',
+    role: 'Service Crew (Crew Lead + 4)',
+    crewSize: 'Crew Lead + 4',
     daysOnSite: '4 days per full service cycle',
     scope:
       'Classes A, B, C, and Class D mowed buffer: mow/edge/trim/blow, bed detail, litter policing, and hardscape weed control.',
   },
   {
     role: 'Chemical Applicator',
-    crewSize: '1 of the 6',
+    crewSize: '1 scheduled role',
     daysOnSite: 'Scheduled application days within the 4-day cycle',
     scope:
-      'Pre-emergent, post-emergent weed control, and fertilization for Class A and B; product, rate, and GPS location logged.',
+      'Chemical applications by a TDA-licensed pesticide applicator; irrigation overseen by a Texas Licensed Irrigator. Licence copies available on request.',
   },
   {
-    role: 'Detail / Seasonal Work (Same 6-Man Crew)',
-    crewSize: '6 crew',
+    role: 'Detail / Seasonal Work (Crew Lead + 4)',
+    crewSize: 'Crew Lead + 4',
     daysOnSite: 'Within 4-day cycle; seasonal events as scheduled',
     scope:
       'Class C monthly, Class D natural interior (Apr/Sep), pruning (8 events), annual mulch, leaf removal, and seasonal color if awarded.',

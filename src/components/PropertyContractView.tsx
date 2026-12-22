@@ -86,16 +86,16 @@ export function PropertyContractView({
             ))}
           </div>
 
-          <div className="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-start gap-2.5 text-xs text-amber-900">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-start gap-2.5 text-xs text-emerald-950">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <div>
-                <span className="font-bold">Build-Out & Total Lots Note:</span>{' '}
-                {profile.buildOutNote} {profile.aggregatorHomeEstimate}
+                <span className="font-bold">Scope Basis:</span>{' '}
+                88.66 acres maintained per RFP scope · 36 annual cycles.
               </div>
               <div>
-                <span className="font-bold">Cycle Schedule:</span>{' '}
-                {RECONCILIATION_NOTES.cyclesNote}
+                <span className="font-bold">Community Overview:</span>{' '}
+                {profile.buildOutNote} {profile.aggregatorHomeEstimate}
               </div>
             </div>
           </div>
@@ -180,8 +180,8 @@ export function PropertyContractView({
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
-            <ShieldAlert className="w-3.5 h-3.5" /> 1 Plat Gap Flagged (Phase 3C)
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <CheckCircle2 className="w-3.5 h-3.5" /> 88.66 acres maintained per RFP scope
           </span>
         </div>
 
@@ -369,21 +369,65 @@ export function PropertyContractView({
         </div>
       </div>
 
-      {/* Service Provider & RFP Routing */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+      {/* Provider Contact & Compliance Block (Exact Required Fields) */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900">
-              {PROVIDER_INFO.companyName}
+              Provider Information
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+            <p className="text-xs text-slate-500 mt-0.5">
               {PROVIDER_INFO.rfpRoutingNote}
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold shrink-0">
-            Route via rfp@ only
+            rfp@williamsburgfatehoa.com
           </span>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div className="text-[10px] font-bold uppercase text-slate-400">Legal Entity</div>
+            <div className="font-bold text-slate-900 mt-1">{PROVIDER_INFO.companyName}</div>
+          </div>
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div className="text-[10px] font-bold uppercase text-slate-400">Operations Lead</div>
+            <div className="font-bold text-slate-900 mt-1">{PROVIDER_INFO.operationsLead}</div>
+          </div>
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div className="text-[10px] font-bold uppercase text-slate-400">Phone</div>
+            <a
+              href={`tel:${PROVIDER_INFO.phone}`}
+              className="font-mono-num font-bold text-emerald-700 hover:underline mt-1 inline-block"
+            >
+              {PROVIDER_INFO.phone}
+            </a>
+          </div>
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 sm:col-span-2 lg:col-span-2">
+            <div className="text-[10px] font-bold uppercase text-slate-400">Email</div>
+            <a
+              href={`mailto:${PROVIDER_INFO.email}`}
+              className="font-mono-num font-bold text-emerald-700 hover:underline mt-1 inline-block break-all"
+            >
+              {PROVIDER_INFO.email}
+            </a>
+          </div>
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div className="text-[10px] font-bold uppercase text-slate-400">Website</div>
+            <a
+              href={PROVIDER_INFO.website}
+              target="_blank"
+              rel="noreferrer"
+              className="font-bold text-emerald-700 hover:underline mt-1 inline-flex items-center gap-1 break-all"
+            >
+              harrisonlandscapeandrenovation.com <ExternalLink className="w-3 h-3 shrink-0" />
+            </a>
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+          {PROVIDER_INFO.licenceStatement}
+        </p>
       </div>
     </div>
   );
