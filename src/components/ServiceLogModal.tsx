@@ -58,6 +58,10 @@ export function ServiceLogModal({
   const [serviceType, setServiceType] = useState<ServiceType>(
     isMeterMode ? 'meter_read' : 'monument_service'
   );
+  const [serviceClass, setServiceClass] = useState<NonNullable<ServiceLog['serviceClass']>>('Class A');
+  const [crewSize, setCrewSize] = useState<number>(6);
+  const [chemicalProduct, setChemicalProduct] = useState<string>('');
+  const [chemicalRate, setChemicalRate] = useState<string>('');
   const [status, setStatus] = useState<ServiceLog['status']>('completed');
   const [providerName, setProviderName] = useState(defaultProvider);
   const [technician, setTechnician] = useState(defaultTech);
@@ -142,20 +146,24 @@ export function ServiceLogModal({
         assetCode: isMeter ? targetMeter.code : targetAsset?.code ?? 'SITE',
         assetName: isMeter ? targetMeter.label : targetAsset?.name ?? 'Williamsburg Site',
         serviceType,
+        serviceClass,
+        crewSize,
         providerName: providerName.trim() || 'Service Provider',
         technician: technician.trim() || 'Field Tech',
-        licenseNumber: licenseNumber.trim() || 'TX LI On File',
+        licenseNumber: licenseNumber.trim() || 'TDA / TX LI On File',
         status: finalStatus,
         cycleNumber,
         notes:
           notes.trim() ||
           (isMeter && projectedCycleGal !== null
             ? `Meter read logged at ${formatNumber(parsedDial)} (${formatNumber(projectedCycleGal)} gal cycle total).`
-            : 'Service completed and GPS logged.'),
+            : 'Service completed and GPS logged on Harrison job tracker.'),
         gpsLat,
         gpsLng,
         gpsVerifiedDistanceFt: distFt,
         gallonsRecorded: projectedCycleGal ?? undefined,
+        chemicalProduct: chemicalProduct.trim() || undefined,
+        chemicalRate: chemicalRate.trim() || undefined,
         photoDataUrl,
       },
       isMeter && newDial.trim() !== '' && Number.isFinite(parsedDial)
@@ -314,27 +322,45 @@ export function ServiceLogModal({
           )}
 
           {/* Accountability Fields */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div>
               <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
-                Technician
+                Service Class
+              </label>
+              <select
+                value={serviceClass}
+                onChange={(e) => setServiceClass(e.target.value as NonNullable<ServiceLog['serviceClass']>)}
+                className="w-full px-2.5 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl"
+              >
+                <option value="Class A">Class A</option>
+                <option value="Class B">Class B</option>
+                <option value="Class C">Class C</option>
+                <option value="Class D Buffer">Class D Buffer</option>
+                <option value="Class D Natural">Class D Natural</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                Crew Size
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={20}
+                value={crewSize}
+                onChange={(e) => setCrewSize(Number(e.target.value) || 1)}
+                className="w-full px-2.5 py-2 text-xs font-mono-num font-bold bg-slate-50 border border-slate-200 rounded-xl"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                Crew Lead
               </label>
               <input
                 value={technician}
                 onChange={(e) => setTechnician(e.target.value)}
                 required
                 className="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
-                License #
-              </label>
-              <input
-                value={licenseNumber}
-                onChange={(e) => setLicenseNumber(e.target.value)}
-                required
-                className="w-full px-2.5 py-2 text-xs font-mono-num bg-slate-50 border border-slate-200 rounded-xl"
               />
             </div>
             <div>
@@ -351,6 +377,39 @@ export function ServiceLogModal({
                 <option value="issue_flagged">Issue Flagged</option>
                 <option value="pending_review">Pending Review</option>
               </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                TDA / Irrigation License #
+              </label>
+              <input
+                value={licenseNumber}
+                onChange={(e) => setLicenseNumber(e.target.value)}
+                required
+                className="w-full px-2.5 py-2 text-xs font-mono-num bg-slate-50 border border-slate-200 rounded-xl"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                Product & Rate (if chemical / fert)
+              </label>
+              <div className="grid grid-cols-2 gap-1.5">
+                <input
+                  value={chemicalProduct}
+                  onChange={(e) => setChemicalProduct(e.target.value)}
+                  placeholder="Product"
+                  className="w-full px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+                />
+                <input
+                  value={chemicalRate}
+                  onChange={(e) => setChemicalRate(e.target.value)}
+                  placeholder="Rate / 1k sq ft"
+                  className="w-full px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+                />
+              </div>
             </div>
           </div>
 

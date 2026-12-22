@@ -68,6 +68,8 @@ export interface ServiceLog {
   assetName: string;
   assetCode: string;
   serviceType: ServiceType;
+  serviceClass?: 'Class A' | 'Class B' | 'Class C' | 'Class D Natural' | 'Class D Buffer';
+  crewSize?: number;
   providerName: string;
   technician: string;
   licenseNumber: string;
@@ -79,6 +81,8 @@ export interface ServiceLog {
   gpsLng: number;
   gpsVerifiedDistanceFt?: number;
   gallonsRecorded?: number;
+  chemicalProduct?: string;
+  chemicalRate?: string;
   photoDataUrl?: string;
 }
 

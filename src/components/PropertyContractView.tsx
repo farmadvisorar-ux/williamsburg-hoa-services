@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   AlertTriangle,
   Building2,
-  Calculator,
   Calendar,
   CheckCircle2,
   ExternalLink,
@@ -13,7 +12,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import type { ContractProfile, PhaseRecord } from '../types';
-import { formatCurrency, formatNumber, googleEarthUrl } from '../utils/geo';
+import { formatNumber, googleEarthUrl } from '../utils/geo';
 import { MAP_CENTER } from '../data/seedData';
 
 interface PropertyContractViewProps {
@@ -27,13 +26,6 @@ export function PropertyContractView({
   phases,
   onJumpToMap,
 }: PropertyContractViewProps) {
-  const [year1Annual, setYear1Annual] = useState<number>(180000);
-  const esc = profile.annualEscalatorCapPct / 100;
-  const year2Annual = Math.round(year1Annual * (1 + esc));
-  const year3Annual = Math.round(year2Annual * (1 + esc));
-  const threeYearTotal = year1Annual + year2Annual + year3Annual;
-  const avgPerCycle = Math.round(threeYearTotal / profile.totalCycles);
-  const costPerAcreYr1 = year1Annual / profile.commonAreaAcres;
 
   return (
     <div className="space-y-5">
@@ -254,38 +246,25 @@ export function PropertyContractView({
         </div>
       </div>
 
-      {/* 3-Year Contract & 3% Escalator Modeler */}
+      {/* 3-Year Contract Term & Operational Cadence (No Pricing) */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <Calculator className="w-4 h-4" />
+              <Scale className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                3-Year Term & {profile.annualEscalatorCapPct}% Escalator Cap Modeler
+                3-Year Service Term, Escalator Cap & Cycle Terms
               </h3>
               <p className="text-xs text-slate-500">
-                Term: Mar 1, 2027 – Feb 28, 2030 · {profile.totalCycles} total cycles · {profile.commonAreaAcres} acres · Valid {profile.proposalValidDays} days
+                Term: Mar 1, 2027 – Feb 28, 2030 · {profile.totalCycles} annual Class A/B cycles · {profile.commonAreaAcres} acres · Valid {profile.proposalValidDays} days
               </p>
             </div>
           </div>
-
-          <div className="flex items-center gap-2 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
-            <Scale className="w-3.5 h-3.5 text-slate-500" />
-            <label className="text-xs font-semibold text-slate-600" htmlFor="yr1-bid">
-              Year 1 Base Bid ($):
-            </label>
-            <input
-              id="yr1-bid"
-              type="number"
-              min={50000}
-              step={5000}
-              value={year1Annual}
-              onChange={(e) => setYear1Annual(Math.max(0, Number(e.target.value) || 0))}
-              className="w-28 px-2 py-1 text-xs font-mono-num font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
-            />
-          </div>
+          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">
+            No pricing displayed
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -294,46 +273,46 @@ export function PropertyContractView({
               <Calendar className="w-3 h-3" /> Year 1 (2027–2028)
             </div>
             <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
-              {formatCurrency(year1Annual)}
+              36 Cycles
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5 font-mono-num">
-              {formatCurrency(costPerAcreYr1)} / ac · 12 cycles
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
-            <div className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1">
-              <Building2 className="w-3 h-3" /> Year 2 (max +3%)
-            </div>
-            <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
-              {formatCurrency(year2Annual)}
-            </div>
-            <div className="text-[11px] text-emerald-700 mt-0.5 font-mono-num font-semibold">
-              +{formatCurrency(year2Annual - year1Annual)} cap delta
+            <div className="text-[11px] text-slate-500 mt-0.5">
+              6-man crew · 4 days per cycle
             </div>
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
             <div className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1">
-              <Building2 className="w-3 h-3" /> Year 3 (max +3%)
+              <Building2 className="w-3 h-3" /> Year 2 Escalator Cap
             </div>
             <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
-              {formatCurrency(year3Annual)}
+              {profile.annualEscalatorCapPct}% Max
             </div>
-            <div className="text-[11px] text-emerald-700 mt-0.5 font-mono-num font-semibold">
-              +{formatCurrency(year3Annual - year2Annual)} cap delta
+            <div className="text-[11px] text-emerald-700 mt-0.5 font-semibold">
+              60 days&apos; advance written notice
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+            <div className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1">
+              <Building2 className="w-3 h-3" /> Year 3 Escalator Cap
+            </div>
+            <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
+              {profile.annualEscalatorCapPct}% Max
+            </div>
+            <div className="text-[11px] text-emerald-700 mt-0.5 font-semibold">
+              60 days&apos; advance written notice
             </div>
           </div>
 
           <div className="rounded-xl bg-[#0b221e] text-white p-4">
             <div className="text-[11px] font-semibold text-emerald-200">
-              36-Cycle Total Ceiling
+              Proposal Validity & Billing
             </div>
             <div className="text-xl font-extrabold font-mono-num mt-1">
-              {formatCurrency(threeYearTotal)}
+              120 Days
             </div>
-            <div className="text-[11px] text-emerald-200/80 mt-0.5 font-mono-num">
-              Avg {formatCurrency(avgPerCycle)} / cycle
+            <div className="text-[11px] text-emerald-200/80 mt-0.5">
+              12 equal monthly installments/yr
             </div>
           </div>
         </div>

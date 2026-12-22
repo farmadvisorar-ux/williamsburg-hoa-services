@@ -60,7 +60,7 @@ export function ShareLinksModal({
     {
       id: 'admin',
       title: 'Operations / Management Admin',
-      desc: 'Full control for managing GPS pins, reviewing Phase 3C gaps, approving logs, and running escalator models.',
+      desc: 'Full control for managing GPS pins, reviewing Phase 3C gaps, approving Harrison tracker logs, and managing the 90-day transition.',
       url: `${origin}/?mode=admin`,
       badge: 'Full Access',
       icon: <ShieldCheck className="w-4 h-4 text-slate-800" />,

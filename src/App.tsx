@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Building2,
   CheckCircle2,
+  ClipboardCheck,
   ClipboardPlus,
   Download,
   Droplets,
@@ -40,11 +41,12 @@ import {
 import { InteractiveMapView } from './components/InteractiveMapView';
 import { WaterTrackerView } from './components/WaterTrackerView';
 import { PropertyContractView } from './components/PropertyContractView';
+import { OperationsScopeView } from './components/OperationsScopeView';
 import { ServiceLogModal } from './components/ServiceLogModal';
 import { ShareLinksModal } from './components/ShareLinksModal';
 import { AddPinModal } from './components/AddPinModal';
 
-type NavTab = 'overview' | 'map' | 'water' | 'assets' | 'logs' | 'contract';
+type NavTab = 'overview' | 'map' | 'water' | 'scope' | 'assets' | 'logs' | 'contract';
 
 const STORAGE_KEY = 'williamsburg_fate_hoa_v1';
 
@@ -346,8 +348,9 @@ export function App() {
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'map', label: 'GPS & Earth Map', icon: <MapIcon className="w-4 h-4" /> },
     { id: 'water', label: 'Water & Meters', icon: <Droplets className="w-4 h-4" /> },
+    { id: 'scope', label: 'Scope & 90-Day', icon: <ClipboardCheck className="w-4 h-4" /> },
     { id: 'assets', label: '20 Monuments', icon: <Trees className="w-4 h-4" /> },
-    { id: 'logs', label: 'Service Logs', icon: <Activity className="w-4 h-4" /> },
+    { id: 'logs', label: 'Harrison Tracker', icon: <Activity className="w-4 h-4" /> },
     { id: 'contract', label: 'Property & RFP', icon: <Building2 className="w-4 h-4" /> },
   ];
 
@@ -709,10 +712,10 @@ export function App() {
                   </div>
                 </div>
                 <button
-                  onClick={() => setActiveTab('contract')}
+                  onClick={() => setActiveTab('scope')}
                   className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
                 >
-                  Open RFP & Escalator Modeler
+                  Open Scope, SLA & 90-Day Plan
                 </button>
               </div>
             </>
@@ -742,6 +745,9 @@ export function App() {
               onJumpToMap={handleJumpToMap}
             />
           )}
+
+          {/* OPERATIONAL SCOPE, SLA & 90-DAY TRANSITION */}
+          {activeTab === 'scope' && <OperationsScopeView />}
 
           {/* 20 MONUMENTS & ASSETS TABLE */}
           {activeTab === 'assets' && (
