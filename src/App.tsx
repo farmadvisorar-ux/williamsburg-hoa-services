@@ -11,7 +11,6 @@ import {
   ExternalLink,
   Eye,
   LayoutDashboard,
-  Lock,
   LogOut,
   Map as MapIcon,
   MapPin,
@@ -406,6 +405,22 @@ export function App() {
     showToast('Reset to verified Williamsburg Fate HOA baseline data');
   };
 
+  // Open staff sign-in only via explicit /?staff=1 link or Ctrl+Shift+L (never cluttering HOA view)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('staff') === '1' && !staffToken) {
+      setAuthModalOpen(true);
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        setAuthModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [staffToken]);
+
   const navItems: { id: NavTab; label: string; icon: React.ReactNode }[] = [
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'map', label: 'GPS & Earth Map', icon: <MapIcon className="w-4 h-4" /> },
@@ -509,14 +524,7 @@ export function App() {
           >
             Open Google Earth 3D <ExternalLink className="w-3.5 h-3.5" />
           </a>
-          {role === 'hoa' && !staffToken ? (
-            <button
-              onClick={() => setAuthModalOpen(true)}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/6 hover:bg-white/12 text-emerald-100/75 font-semibold transition cursor-pointer"
-            >
-              <Lock className="w-3 h-3" /> Staff Sign In
-            </button>
-          ) : (
+          {staffToken && (
             <button
               onClick={handleSignOut}
               className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-100 font-semibold transition cursor-pointer"
@@ -537,10 +545,10 @@ export function App() {
                 <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
                   {navItems.find((n) => n.id === activeTab)?.label}
                 </h1>
-                {liveSynced && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                {liveSynced && staffToken && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="hidden xs:inline sm:inline">Live</span>
+                    Live Sync
                   </span>
                 )}
                 {role === 'hoa' && (
@@ -838,7 +846,7 @@ export function App() {
           )}
 
           {/* OPERATIONAL SCOPE, SLA & 90-DAY TRANSITION */}
-          {activeTab === 'scope' && <OperationsScopeView />}
+          {activeTab === 'scope' && <OperationsScopeView readOnly={role === 'hoa'} />}
 
           {/* 20 MONUMENTS & ASSETS TABLE */}
           {activeTab === 'assets' && (
@@ -1039,20 +1047,22 @@ export function App() {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleExportCsv}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" /> CSV Export
-                  </button>
-                  <button
-                    onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
-                  >
-                    <Printer className="w-3.5 h-3.5" /> Print Packet
-                  </button>
-                </div>
+                {staffToken && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={handleExportCsv}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" /> CSV Export
+                    </button>
+                    <button
+                      onClick={() => window.print()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+                    >
+                      <Printer className="w-3.5 h-3.5" /> Print Packet
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-3">
@@ -1248,7 +1258,7 @@ export function App() {
               ))}
             </div>
 
-            {staffToken ? (
+            {staffToken && (
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                   Staff View Mode
@@ -1276,16 +1286,6 @@ export function App() {
                   ))}
                 </div>
               </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setMobileMoreOpen(false);
-                  setAuthModalOpen(true);
-                }}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold"
-              >
-                <Lock className="w-3.5 h-3.5" /> Harrison Staff Sign In
-              </button>
             )}
 
             <a

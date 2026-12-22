@@ -94,11 +94,7 @@ export function PropertyContractView({
                 {profile.buildOutNote} {profile.aggregatorHomeEstimate}
               </div>
               <div>
-                <span className="font-bold">Acreage Reconciliation:</span>{' '}
-                {RECONCILIATION_NOTES.acreageNote}
-              </div>
-              <div>
-                <span className="font-bold">Cycle Reconciliation:</span>{' '}
+                <span className="font-bold">Cycle Schedule:</span>{' '}
                 {RECONCILIATION_NOTES.cyclesNote}
               </div>
             </div>
@@ -373,40 +369,21 @@ export function PropertyContractView({
         </div>
       </div>
 
-      {/* Service Provider Contact & RFP Routing */}
+      {/* Service Provider & RFP Routing */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900">
               {PROVIDER_INFO.companyName}
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Official Contact & RFP No-Contact Routing
+            <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              {PROVIDER_INFO.rfpRoutingNote}
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold shrink-0">
             Route via rfp@ only
           </span>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-            <div className="text-[10px] font-bold uppercase text-slate-400">Primary Contact</div>
-            <div className="font-semibold text-slate-800 mt-1">{PROVIDER_INFO.contactName}</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-            <div className="text-[10px] font-bold uppercase text-slate-400">Phone</div>
-            <div className="font-mono-num font-semibold text-slate-800 mt-1">{PROVIDER_INFO.phone}</div>
-          </div>
-          <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-            <div className="text-[10px] font-bold uppercase text-slate-400">Email</div>
-            <div className="font-mono-num font-semibold text-slate-800 mt-1">{PROVIDER_INFO.email}</div>
-          </div>
-        </div>
-
-        <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">
-          {PROVIDER_INFO.rfpRoutingNote}
-        </p>
       </div>
     </div>
   );

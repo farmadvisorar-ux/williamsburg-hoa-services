@@ -30,11 +30,11 @@ export const CREW_ROSTER: CrewAssignment[] = [
       'Classes A, B, C, and Class D mowed buffer: mow/edge/trim/blow, bed detail, litter policing, and hardscape weed control.',
   },
   {
-    role: 'Chemical Applicator (TDA Licensed)',
+    role: 'Chemical Applicator',
     crewSize: '1 of the 6',
     daysOnSite: 'Scheduled application days within the 4-day cycle',
     scope:
-      'Pre-emergent, post-emergent weed control, and fertilization for Class A and B under TDA license; product, rate, and GPS location logged.',
+      'Pre-emergent, post-emergent weed control, and fertilization for Class A and B; product, rate, and GPS location logged.',
   },
   {
     role: 'Detail / Seasonal Work (Same 6-Man Crew)',

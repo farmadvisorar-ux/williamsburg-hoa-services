@@ -9,9 +9,6 @@ import type {
 export const PROVIDER_INFO = {
   companyName: 'Harrison Landscape and Renovation LLC',
   shortName: 'Harrison Landscape',
-  contactName: '[Primary Contact — Confirm]',
-  phone: '[Phone — Confirm]',
-  email: '[Email — Confirm]',
   rfpRoutingNote:
     'For official RFP review only — route all communications through the designated rfp@ channel per HOA no-contact rules.',
 };
@@ -48,12 +45,7 @@ export const CONTRACT_PROFILE: ContractProfile = {
 
 export const RECONCILIATION_NOTES = {
   cyclesNote:
-    '36 cycles = full mowing/edging/trimming/blowing cycles (Classes A, B, and Class D mowed buffer) + Class A bed detail. 39 cycles = litter policing (includes 3 additional off-season policing visits).',
-  acreageNote:
-    'Scope areas currently reconcile to 78.65 ac mapped vs. 88.66 ac RFP headline (10.01 ac delta pending Phase 3C plat & final boundary survey confirmation).',
-  mappedAcres: 78.65,
-  headlineAcres: 88.66,
-  deltaAcres: 10.01,
+    '36 cycles = full mowing/edging/trimming/blowing cycles (Classes A, B, and Class D mowed buffer) + Class A bed detail. 39 total litter policing visits/yr (36 mowing cycles + 3 off-season visits).',
 };
 
 export const MAP_CENTER: [number, number] = [32.9248, -96.3698];
@@ -720,7 +712,7 @@ export const INITIAL_LOGS: ServiceLog[] = [
     status: 'pending_review',
     cycleNumber: 0,
     notes:
-      'OPEN DATA GAP: Confirm Phase 3C plat, City of Fate meter IDs, and 10.01 ac delta between 78.65 ac mapped scope and 88.66 ac RFP headline prior to Cycle 1.',
+      'OPEN DATA GAP: Verify Phase 3C recorded plat and City of Fate irrigation meter IDs prior to Cycle 1.',
     gpsLat: 32.91885,
     gpsLng: -96.36355,
     gpsVerifiedDistanceFt: 0,

@@ -159,7 +159,8 @@ export function WaterTrackerView({
           const pct = Math.round((meter.cycleGallons / meter.capLimit) * 100);
           const isCap = meter.cycleGallons >= meter.capLimit;
           const isWarn = meter.cycleGallons >= meter.warningThreshold && !isCap;
-          const isPending = meter.currentReading === 0;
+          const isPendingPlat = meter.corridor === 'Phase 3C';
+          const isPreStart = !isPendingPlat && meter.currentReading === 0;
 
           return (
             <div
@@ -186,9 +187,13 @@ export function WaterTrackerView({
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
                         <AlertTriangle className="w-3 h-3" /> 80K WARNING
                       </span>
-                    ) : isPending ? (
+                    ) : isPendingPlat ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                         PENDING PLAT
+                      </span>
+                    ) : isPreStart ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                        PRE-START
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">

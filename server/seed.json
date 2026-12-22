@@ -613,7 +613,7 @@
       "timestamp": "2027-02-15T15:00:00Z",
       "status": "pending_review",
       "cycleNumber": 0,
-      "notes": "OPEN DATA GAP: Confirm Phase 3C plat, City of Fate meter IDs, and 10.01 ac delta between 78.65 ac mapped scope and 88.66 ac RFP headline prior to Cycle 1.",
+      "notes": "OPEN DATA GAP: Verify Phase 3C recorded plat and City of Fate irrigation meter IDs prior to Cycle 1.",
       "gpsLat": 32.91885,
       "gpsLng": -96.36355,
       "gpsVerifiedDistanceFt": 0

@@ -21,7 +21,11 @@ import {
   TURF_STANDARDS,
 } from '../data/scopeData';
 
-export function OperationsScopeView() {
+interface OperationsScopeViewProps {
+  readOnly?: boolean;
+}
+
+export function OperationsScopeView({ readOnly = false }: OperationsScopeViewProps) {
   const [classFilter, setClassFilter] = useState<string>('all');
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>(() => {
     try {
@@ -65,7 +69,7 @@ export function OperationsScopeView() {
               6-Man Crew · 4-Day Cycle · Classes A, B, C & D
             </h2>
             <p className="text-emerald-100/80 text-sm mt-1.5 leading-relaxed">
-              Full horticultural, TDA-licensed chemical, pruning, storm response, and GPS verification scope tracked live on the <strong>Harrison job tracker</strong>.
+              Full horticultural, chemical/fertilization, pruning, storm response, and GPS verification scope tracked live on the <strong>Harrison job tracker</strong>.
             </p>
           </div>
           <div className="flex gap-3">
@@ -142,7 +146,7 @@ export function OperationsScopeView() {
           <div className="flex items-center gap-2 mb-3">
             <FlaskConical className="w-4 h-4 text-sky-700" />
             <h3 className="text-sm font-extrabold text-slate-900">
-              Chemicals & Fertilization (TDA Licensed — Line A7)
+              Chemicals & Fertilization (Line A7)
             </h3>
           </div>
           <ul className="space-y-2 text-xs text-slate-700">
@@ -164,7 +168,7 @@ export function OperationsScopeView() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Accountability:</strong> TDA-licensed applicator logs product, rate, and GPS location on every event.</span>
+              <span><strong>Accountability:</strong> Product, rate, and GPS location logged on every application event.</span>
             </li>
           </ul>
         </div>
@@ -385,17 +389,23 @@ export function OperationsScopeView() {
                   return (
                     <label
                       key={key}
-                      className="flex items-start gap-2.5 text-xs cursor-pointer select-none"
+                      className={`flex items-start gap-2.5 text-xs select-none ${
+                        readOnly ? 'cursor-default' : 'cursor-pointer'
+                      }`}
                     >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleStep(key)}
-                        className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                      />
+                      {readOnly ? (
+                        <span className="mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                      ) : (
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleStep(key)}
+                          className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                        />
+                      )}
                       <span
                         className={
-                          checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'
+                          !readOnly && checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'
                         }
                       >
                         {action}
