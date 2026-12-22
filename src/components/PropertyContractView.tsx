@@ -1,0 +1,343 @@
+import React, { useState } from 'react';
+import {
+  AlertTriangle,
+  Building2,
+  Calculator,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Landmark,
+  MapPin,
+  Scale,
+  ShieldAlert,
+} from 'lucide-react';
+import type { ContractProfile, PhaseRecord } from '../types';
+import { formatCurrency, formatNumber, googleEarthUrl } from '../utils/geo';
+import { MAP_CENTER } from '../data/seedData';
+
+interface PropertyContractViewProps {
+  profile: ContractProfile;
+  phases: PhaseRecord[];
+  onJumpToMap: (lat: number, lng: number) => void;
+}
+
+export function PropertyContractView({
+  profile,
+  phases,
+  onJumpToMap,
+}: PropertyContractViewProps) {
+  const [year1Annual, setYear1Annual] = useState<number>(180000);
+  const esc = profile.annualEscalatorCapPct / 100;
+  const year2Annual = Math.round(year1Annual * (1 + esc));
+  const year3Annual = Math.round(year2Annual * (1 + esc));
+  const threeYearTotal = year1Annual + year2Annual + year3Annual;
+  const avgPerCycle = Math.round(threeYearTotal / profile.totalCycles);
+  const costPerAcreYr1 = year1Annual / profile.commonAreaAcres;
+
+  return (
+    <div className="space-y-5">
+      {/* Top Entity Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-xl bg-[#0b221e] text-emerald-300 flex items-center justify-center shrink-0">
+                <Landmark className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900 leading-tight">
+                  {profile.hoaName}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {profile.address}, {profile.cityStateZip} · {profile.county} · {profile.propertyType}
+                </p>
+              </div>
+            </div>
+            <a
+              href={googleEarthUrl(MAP_CENTER[0], MAP_CENTER[1], 1600)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition"
+            >
+              View on Google Earth <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            {[
+              ['Texas SOS File #', profile.sosFileNumber, 'mono'],
+              ['Entity Type', profile.entityType, ''],
+              ['Certificate Effective', profile.certificateEffectiveDate, ''],
+              ['Declaration Recorded', profile.declarationRecordedDate, ''],
+              ['Original Declarant', profile.originalDeclarant, ''],
+              ['Current Builder / Dev', profile.currentBuilderDeveloper, ''],
+              ['Phase Range', profile.phaseRange, ''],
+              ['Entry Monuments / Islands', `${profile.entryMonumentsCount} planted`, 'mono'],
+              ['Common Area Scope', `${profile.commonAreaAcres} acres`, 'mono'],
+            ].map(([label, value, style]) => (
+              <div
+                key={label}
+                className="bg-slate-50 rounded-xl border border-slate-100 p-3"
+              >
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  {label}
+                </div>
+                <div
+                  className={`text-xs font-bold text-slate-900 mt-1 ${
+                    style === 'mono' ? 'font-mono-num' : ''
+                  }`}
+                >
+                  {value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-start gap-2.5 text-xs text-amber-900">
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-bold">Build-Out & Total Lots Note:</span>{' '}
+              {profile.buildOutNote} {profile.aggregatorHomeEstimate}
+            </div>
+          </div>
+        </div>
+
+        {/* Access & Corridors Card */}
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col">
+          <div className="flex items-center gap-2 mb-3">
+            <MapPin className="w-4 h-4 text-emerald-700" />
+            <h3 className="text-sm font-bold text-slate-900">Access & Key Corridors</h3>
+          </div>
+          <ul className="space-y-2.5 text-xs flex-1">
+            {[
+              {
+                name: 'I-30 Exit 73 / FM 551 (Memorial Pkwy)',
+                sub: 'Primary highway gateway & north entry monuments',
+                lat: 32.927706,
+                lng: -96.37521,
+              },
+              {
+                name: 'Williamsburg Parkway',
+                sub: 'Clubhouse & HOA office (100 Williamsburg Pkwy)',
+                lat: 32.927586,
+                lng: -96.376438,
+              },
+              {
+                name: 'Gettysburg Blvd (Internal Spine)',
+                sub: 'Central arterial corridor across Phases 2C–3B',
+                lat: 32.924923,
+                lng: -96.363004,
+              },
+              {
+                name: 'Bassett Hall Entry',
+                sub: 'South monument cluster & Phase 3B access',
+                lat: 32.919786,
+                lng: -96.365124,
+              },
+              {
+                name: 'Charleston Entry',
+                sub: 'Planted entry monuments & mid-block island',
+                lat: 32.924766,
+                lng: -96.3747,
+              },
+              {
+                name: 'Pleasant Hill Entry',
+                sub: 'Entry piers & turnaround planted island',
+                lat: 32.924548,
+                lng: -96.370826,
+              },
+            ].map((c) => (
+              <li
+                key={c.name}
+                className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-300 transition"
+              >
+                <div className="min-w-0">
+                  <div className="font-bold text-slate-800 truncate">{c.name}</div>
+                  <div className="text-[11px] text-slate-500 truncate">{c.sub}</div>
+                </div>
+                <button
+                  onClick={() => onJumpToMap(c.lat, c.lng)}
+                  className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50 shrink-0 cursor-pointer"
+                >
+                  GPS
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Phase & Plat Reconciliation Table */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <FileText className="w-4 h-4 text-slate-700" />
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">
+                Phase, Lot & Plat Verification Ledger
+              </h3>
+              <p className="text-xs text-slate-500">
+                Reconciling recorded plats against RFP scope and unverified aggregator estimates
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
+            <ShieldAlert className="w-3.5 h-3.5" /> 1 Plat Gap Flagged (Phase 3C)
+          </span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">
+                <th className="py-3 px-4 font-bold">Phase</th>
+                <th className="py-3 px-4 font-bold">Lots</th>
+                <th className="py-3 px-4 font-bold">Gross Acres</th>
+                <th className="py-3 px-4 font-bold">Plat / Build Timeline</th>
+                <th className="py-3 px-4 font-bold">Builder / Note</th>
+                <th className="py-3 px-4 font-bold">Status</th>
+                <th className="py-3 px-4 font-bold text-right">Map</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {phases.map((ph) => {
+                const center = ph.polygon
+                  ? [
+                      ph.polygon.reduce((a, p) => a + p[0], 0) / ph.polygon.length,
+                      ph.polygon.reduce((a, p) => a + p[1], 0) / ph.polygon.length,
+                    ]
+                  : MAP_CENTER;
+
+                return (
+                  <tr key={ph.id} className="hover:bg-slate-50/70 transition">
+                    <td className="py-3.5 px-4">
+                      <div className="font-bold text-slate-900">{ph.name}</div>
+                      <div className="text-[11px] text-slate-500 max-w-xs mt-0.5">{ph.summary}</div>
+                    </td>
+                    <td className="py-3.5 px-4 font-mono-num font-bold text-slate-800">
+                      {ph.lots !== null ? formatNumber(ph.lots) : '—'}
+                    </td>
+                    <td className="py-3.5 px-4 font-mono-num font-bold text-slate-800">
+                      {ph.acres !== null ? `${ph.acres} ac` : '—'}
+                    </td>
+                    <td className="py-3.5 px-4 text-slate-700 font-medium">{ph.platDate}</td>
+                    <td className="py-3.5 px-4 text-slate-600">{ph.builderNote}</td>
+                    <td className="py-3.5 px-4">
+                      {ph.verification === 'verified' ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">
+                          <CheckCircle2 className="w-3 h-3" /> Verified
+                        </span>
+                      ) : ph.verification === 'gap' ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[11px]">
+                          <ShieldAlert className="w-3 h-3" /> No Plat Found
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]">
+                          <AlertTriangle className="w-3 h-3" /> Partial / Unverified
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-4 text-right">
+                      <button
+                        onClick={() => onJumpToMap(center[0], center[1])}
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 font-semibold transition cursor-pointer"
+                      >
+                        Zoom
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* 3-Year Contract & 3% Escalator Modeler */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <Calculator className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">
+                3-Year Term & {profile.annualEscalatorCapPct}% Escalator Cap Modeler
+              </h3>
+              <p className="text-xs text-slate-500">
+                Term: Mar 1, 2027 – Feb 28, 2030 · {profile.totalCycles} total cycles · {profile.commonAreaAcres} acres · Valid {profile.proposalValidDays} days
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+            <Scale className="w-3.5 h-3.5 text-slate-500" />
+            <label className="text-xs font-semibold text-slate-600" htmlFor="yr1-bid">
+              Year 1 Base Bid ($):
+            </label>
+            <input
+              id="yr1-bid"
+              type="number"
+              min={50000}
+              step={5000}
+              value={year1Annual}
+              onChange={(e) => setYear1Annual(Math.max(0, Number(e.target.value) || 0))}
+              className="w-28 px-2 py-1 text-xs font-mono-num font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+            <div className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1">
+              <Calendar className="w-3 h-3" /> Year 1 (2027–2028)
+            </div>
+            <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
+              {formatCurrency(year1Annual)}
+            </div>
+            <div className="text-[11px] text-slate-500 mt-0.5 font-mono-num">
+              {formatCurrency(costPerAcreYr1)} / ac · 12 cycles
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+            <div className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1">
+              <Building2 className="w-3 h-3" /> Year 2 (max +3%)
+            </div>
+            <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
+              {formatCurrency(year2Annual)}
+            </div>
+            <div className="text-[11px] text-emerald-700 mt-0.5 font-mono-num font-semibold">
+              +{formatCurrency(year2Annual - year1Annual)} cap delta
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+            <div className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1">
+              <Building2 className="w-3 h-3" /> Year 3 (max +3%)
+            </div>
+            <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
+              {formatCurrency(year3Annual)}
+            </div>
+            <div className="text-[11px] text-emerald-700 mt-0.5 font-mono-num font-semibold">
+              +{formatCurrency(year3Annual - year2Annual)} cap delta
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-[#0b221e] text-white p-4">
+            <div className="text-[11px] font-semibold text-emerald-200">
+              36-Cycle Total Ceiling
+            </div>
+            <div className="text-xl font-extrabold font-mono-num mt-1">
+              {formatCurrency(threeYearTotal)}
+            </div>
+            <div className="text-[11px] text-emerald-200/80 mt-0.5 font-mono-num">
+              Avg {formatCurrency(avgPerCycle)} / cycle
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
