@@ -65,7 +65,7 @@ export function OperationsScopeView() {
               6-Man Crew · 4-Day Cycle · Classes A, B, C & D
             </h2>
             <p className="text-emerald-100/80 text-sm mt-1.5 leading-relaxed">
-              Full horticultural, TDA-licensed chemical, pruning, storm response, and GPS verification scope on the <strong>Harrison job tracker</strong> — no pricing displayed anywhere in this operational portal.
+              Full horticultural, TDA-licensed chemical, pruning, storm response, and GPS verification scope tracked live on the <strong>Harrison job tracker</strong>.
             </p>
           </div>
           <div className="flex gap-3">
@@ -253,7 +253,7 @@ export function OperationsScopeView() {
                 Annual Scope & Cycle Schedule (A1–A12)
               </h3>
               <p className="text-xs text-slate-500">
-                Operational quantities and service class frequencies — pricing intentionally omitted
+                Operational quantities, units, and service class frequencies
               </p>
             </div>
           </div>

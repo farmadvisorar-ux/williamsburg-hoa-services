@@ -246,7 +246,7 @@ export function PropertyContractView({
         </div>
       </div>
 
-      {/* 3-Year Contract Term & Operational Cadence (No Pricing) */}
+      {/* 3-Year Contract Term & Operational Cadence */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
@@ -255,15 +255,15 @@ export function PropertyContractView({
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                3-Year Service Term, Escalator Cap & Cycle Terms
+                3-Year Service Term & Cycle Schedule
               </h3>
               <p className="text-xs text-slate-500">
                 Term: Mar 1, 2027 – Feb 28, 2030 · {profile.totalCycles} annual Class A/B cycles · {profile.commonAreaAcres} acres · Valid {profile.proposalValidDays} days
               </p>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">
-            No pricing displayed
+          <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+            Operations View
           </span>
         </div>
 
@@ -306,13 +306,13 @@ export function PropertyContractView({
 
           <div className="rounded-xl bg-[#0b221e] text-white p-4">
             <div className="text-[11px] font-semibold text-emerald-200">
-              Proposal Validity & Billing
+              Proposal Validity & Term
             </div>
             <div className="text-xl font-extrabold font-mono-num mt-1">
               120 Days
             </div>
             <div className="text-[11px] text-emerald-200/80 mt-0.5">
-              12 equal monthly installments/yr
+              3-year term · 36 Class A/B cycles/yr
             </div>
           </div>
         </div>
