@@ -1,0 +1,10 @@
+name = "williamsburg-hoa-services"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+# Optional KV binding for persistent shared state across devices.
+# Create a KV namespace in Cloudflare Dashboard -> Storage & Databases -> KV,
+# then bind it to this Pages project with variable name: HOA_KV
+# [[kv_namespaces]]
+# binding = "HOA_KV"
+# id = "<your-kv-namespace-id>"

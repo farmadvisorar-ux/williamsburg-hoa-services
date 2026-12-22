@@ -159,6 +159,22 @@ export function App() {
     };
   }, []);
 
+  // Periodic background sync for Cloudflare Pages (serverless polling fallback)
+  useEffect(() => {
+    if (!liveSynced) return;
+    const id = window.setInterval(() => {
+      fetch('/api/state')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: Partial<PersistedState> | null) => {
+          if (data && Array.isArray(data.assets) && Array.isArray(data.meters) && Array.isArray(data.logs)) {
+            setState({ assets: data.assets, meters: data.meters, logs: data.logs });
+          }
+        })
+        .catch(() => {});
+    }, 20000);
+    return () => window.clearInterval(id);
+  }, [liveSynced]);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 4500);
