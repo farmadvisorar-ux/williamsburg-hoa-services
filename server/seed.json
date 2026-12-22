@@ -12,9 +12,8 @@
       "status": "healthy",
       "areaSqFt": 42000,
       "meterId": "wtr-02",
-      "lastServiced": "2026-12-16",
-      "nextDue": "2026-12-23",
-      "notes": "100 Williamsburg Parkway, Fate, TX 75189. SOS #800832402.",
+      "nextDue": "2027-03-01",
+      "notes": "100 Williamsburg Parkway, Fate, TX 75189. SOS #800832402. Pre-start baseline.",
       "verified": true
     },
     {
@@ -28,8 +27,7 @@
       "lng": -96.37525,
       "status": "healthy",
       "meterId": "wtr-01",
-      "lastServiced": "2026-12-16",
-      "nextDue": "2026-12-23",
+      "nextDue": "2027-03-01",
       "notes": "Primary arterial access via Memorial Parkway (FM 551).",
       "verified": true
     },
@@ -45,10 +43,9 @@
       "status": "healthy",
       "areaSqFt": 1850,
       "meterId": "wtr-01",
-      "lastServiced": "2026-12-16",
-      "nextDue": "2026-12-23",
-      "notes": "Limestone monument sign, seasonal color bed, uplighting.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Illustrative GPS pin — confirm exact bed boundary during Feb 2027 walkthrough.",
+      "verified": false
     },
     {
       "id": "m-02",
@@ -62,10 +59,9 @@
       "status": "healthy",
       "areaSqFt": 1920,
       "meterId": "wtr-01",
-      "lastServiced": "2026-12-16",
-      "nextDue": "2026-12-23",
-      "notes": "Paired gateway island; mulch refreshed Nov 2026.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Illustrative GPS pin — paired gateway island.",
+      "verified": false
     },
     {
       "id": "m-03",
@@ -79,10 +75,9 @@
       "status": "due",
       "areaSqFt": 2400,
       "meterId": "wtr-01",
-      "lastServiced": "2026-12-09",
-      "nextDue": "2026-12-21",
-      "notes": "Ornamental grasses need winter cutback.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Scheduled for late-Feb pre-emergent & grass cutback during transition.",
+      "verified": false
     },
     {
       "id": "m-04",
@@ -96,10 +91,9 @@
       "status": "healthy",
       "areaSqFt": 1640,
       "meterId": "wtr-02",
-      "lastServiced": "2026-12-16",
-      "nextDue": "2026-12-23",
-      "notes": "Clean edging and live oak canopy clearance confirmed.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Illustrative GPS pin — confirm bed edge & tree clearance.",
+      "verified": false
     },
     {
       "id": "m-05",
@@ -110,13 +104,12 @@
       "phase": "1A",
       "lat": 32.92728,
       "lng": -96.37618,
-      "status": "warning",
+      "status": "healthy",
       "areaSqFt": 3100,
       "meterId": "wtr-02",
-      "lastServiced": "2026-12-15",
-      "nextDue": "2026-12-22",
-      "notes": "Fed by WTR-02 (83,500 gal warning). Check valve weep on east arc.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Class A monument/amenity core bed — 36 detail visits/yr.",
+      "verified": false
     },
     {
       "id": "m-06",
@@ -130,10 +123,9 @@
       "status": "healthy",
       "areaSqFt": 1480,
       "meterId": "wtr-03",
-      "lastServiced": "2026-12-17",
-      "nextDue": "2026-12-24",
-      "notes": "Charleston Ln entry stone pier & Indian hawthorn border.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Charleston Ln entry stone pier & planted bed.",
+      "verified": false
     },
     {
       "id": "m-07",
@@ -147,10 +139,9 @@
       "status": "healthy",
       "areaSqFt": 1520,
       "meterId": "wtr-03",
-      "lastServiced": "2026-12-17",
-      "nextDue": "2026-12-24",
-      "notes": "Verified drip coverage and winter pansies.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Charleston Ln paired east entry island.",
+      "verified": false
     },
     {
       "id": "m-08",
@@ -164,10 +155,9 @@
       "status": "healthy",
       "areaSqFt": 1120,
       "meterId": "wtr-03",
-      "lastServiced": "2026-12-17",
-      "nextDue": "2026-12-24",
-      "notes": "Shrub height compliant with sightline requirements.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Maintain sightline clearance during 8 scheduled pruning events.",
+      "verified": false
     },
     {
       "id": "m-09",
@@ -181,10 +171,9 @@
       "status": "healthy",
       "areaSqFt": 1750,
       "meterId": "wtr-04",
-      "lastServiced": "2026-12-17",
-      "nextDue": "2026-12-24",
+      "nextDue": "2027-03-01",
       "notes": "Pleasant Hill Ln primary entry island.",
-      "verified": true
+      "verified": false
     },
     {
       "id": "m-10",
@@ -198,10 +187,9 @@
       "status": "healthy",
       "areaSqFt": 1690,
       "meterId": "wtr-04",
-      "lastServiced": "2026-12-17",
-      "nextDue": "2026-12-24",
-      "notes": "Solar monument light operational; mulch depth 3 in.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Spring hardwood mulch top-dress (2 in. settled depth).",
+      "verified": false
     },
     {
       "id": "m-11",
@@ -212,13 +200,12 @@
       "phase": "2C",
       "lat": 32.92355,
       "lng": -96.37055,
-      "status": "due",
+      "status": "healthy",
       "areaSqFt": 1310,
       "meterId": "wtr-04",
-      "lastServiced": "2026-12-08",
-      "nextDue": "2026-12-21",
-      "notes": "Leaf buildup around stone coping; clear on next cycle.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Illustrative GPS pin — confirm exact bed limits at kickoff.",
+      "verified": false
     },
     {
       "id": "m-12",
@@ -232,10 +219,9 @@
       "status": "healthy",
       "areaSqFt": 2240,
       "meterId": "wtr-05",
-      "lastServiced": "2026-12-18",
-      "nextDue": "2026-12-25",
+      "nextDue": "2027-03-01",
       "notes": "Internal spine entry at Phase 2C (120 lots / 28.3 ac).",
-      "verified": true
+      "verified": false
     },
     {
       "id": "m-13",
@@ -249,10 +235,9 @@
       "status": "healthy",
       "areaSqFt": 2680,
       "meterId": "wtr-05",
-      "lastServiced": "2026-12-18",
-      "nextDue": "2026-12-25",
+      "nextDue": "2027-03-01",
       "notes": "High-visibility internal spine bed.",
-      "verified": true
+      "verified": false
     },
     {
       "id": "m-14",
@@ -266,10 +251,9 @@
       "status": "healthy",
       "areaSqFt": 2540,
       "meterId": "wtr-05",
-      "lastServiced": "2026-12-18",
-      "nextDue": "2026-12-25",
-      "notes": "Turf density good; edging crisp.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Spine turf & median bed — pattern rotation every cycle.",
+      "verified": false
     },
     {
       "id": "m-15",
@@ -280,13 +264,12 @@
       "phase": "3B",
       "lat": 32.92495,
       "lng": -96.36385,
-      "status": "warning",
+      "status": "healthy",
       "areaSqFt": 2180,
       "meterId": "wtr-06",
-      "lastServiced": "2026-12-18",
-      "nextDue": "2026-12-22",
-      "notes": "On WTR-06 circuit (cap exceeded). Reduce runtime 40% pending leak test.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Phase 3B internal spine monument island.",
+      "verified": false
     },
     {
       "id": "m-16",
@@ -297,13 +280,12 @@
       "phase": "3B",
       "lat": 32.92482,
       "lng": -96.36218,
-      "status": "critical",
+      "status": "healthy",
       "areaSqFt": 2890,
       "meterId": "wtr-06",
-      "lastServiced": "2026-12-18",
-      "nextDue": "2026-12-20",
-      "notes": "Soft turf spot on south curb — suspected lateral break feeding WTR-06 spike.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Baseline irrigation inspection scheduled pre-start.",
+      "verified": false
     },
     {
       "id": "m-17",
@@ -314,13 +296,12 @@
       "phase": "3B",
       "lat": 32.92465,
       "lng": -96.36072,
-      "status": "warning",
+      "status": "healthy",
       "areaSqFt": 1620,
       "meterId": "wtr-06",
-      "lastServiced": "2026-12-14",
-      "nextDue": "2026-12-21",
+      "nextDue": "2027-03-01",
       "notes": "Newer D.R. Horton Phase 3B plantings (2024–2025).",
-      "verified": true
+      "verified": false
     },
     {
       "id": "m-18",
@@ -334,10 +315,9 @@
       "status": "healthy",
       "areaSqFt": 1960,
       "meterId": "wtr-07",
-      "lastServiced": "2026-12-15",
-      "nextDue": "2026-12-22",
+      "nextDue": "2027-03-01",
       "notes": "Primary Bassett Hall Road entry monument.",
-      "verified": true
+      "verified": false
     },
     {
       "id": "m-19",
@@ -351,10 +331,9 @@
       "status": "healthy",
       "areaSqFt": 1840,
       "meterId": "wtr-07",
-      "lastServiced": "2026-12-15",
-      "nextDue": "2026-12-22",
-      "notes": "Matched entry bed; lighting timer checked.",
-      "verified": true
+      "nextDue": "2027-03-01",
+      "notes": "Matched entry bed; confirm lighting/sightline clearance.",
+      "verified": false
     },
     {
       "id": "m-20",
@@ -365,13 +344,12 @@
       "phase": "3B",
       "lat": 32.91998,
       "lng": -96.36275,
-      "status": "due",
+      "status": "healthy",
       "areaSqFt": 1410,
       "meterId": "wtr-07",
-      "lastServiced": "2026-12-09",
-      "nextDue": "2026-12-21",
+      "nextDue": "2027-03-01",
       "notes": "Confirm builder turnover boundary along east side.",
-      "verified": true
+      "verified": false
     },
     {
       "id": "ca-2c",
@@ -384,9 +362,8 @@
       "lng": -96.3688,
       "status": "healthy",
       "acres": 28.3,
-      "lastServiced": "2026-12-16",
-      "nextDue": "2026-12-23",
-      "notes": "120 lots / 28.3 gross phase acres. Part of 88.66 ac total HOA common area scope.",
+      "nextDue": "2027-03-01",
+      "notes": "120 lots / 28.3 gross phase acres. Reconcile net HOA mowed area against 88.66 ac headline.",
       "verified": true
     },
     {
@@ -400,8 +377,7 @@
       "lng": -96.3626,
       "status": "healthy",
       "acres": 70.4,
-      "lastServiced": "2026-12-15",
-      "nextDue": "2026-12-22",
+      "nextDue": "2027-03-01",
       "notes": "236 lots / 70.4 gross phase acres; D.R. Horton homes built/sold 2024–2025.",
       "verified": true
     },
@@ -423,168 +399,168 @@
     {
       "id": "wtr-01",
       "code": "WTR-01",
-      "label": "FM 551 / Williamsburg Main Entry Meter",
+      "label": "FM 551 / Williamsburg Main Entry Meter (Ref)",
       "corridor": "I-30 / FM 551",
       "lat": 32.92772,
       "lng": -96.37522,
-      "previousReading": 1420300,
-      "currentReading": 1484500,
-      "cycleStartReading": 1420300,
-      "cycleGallons": 64200,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T08:15:00Z",
-      "lastReadBy": "M. Reyes (TX LI #24819)",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "M-01",
         "M-02",
         "M-03"
       ],
-      "notes": "Primary gateway beds off I-30 Exit 73 / FM 551 (Memorial Parkway)."
+      "notes": "Pre-start baseline slot. Confirm City of Fate meter serial ID during Feb 2027 walkthrough."
     },
     {
       "id": "wtr-02",
       "code": "WTR-02",
-      "label": "Clubhouse & Amenity Core Meter",
+      "label": "Clubhouse & Amenity Core Meter (Ref)",
       "corridor": "Williamsburg Pkwy",
       "lat": 32.92751,
       "lng": -96.37655,
-      "previousReading": 2890100,
-      "currentReading": 2973600,
-      "cycleStartReading": 2890100,
-      "cycleGallons": 83500,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T08:42:00Z",
-      "lastReadBy": "M. Reyes (TX LI #24819)",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "HQ-01",
         "M-04",
         "M-05"
       ],
-      "notes": "Approaching 80,000 gal warning threshold. Inspect Zone 4 rotors & drip lines."
+      "notes": "Pre-start baseline slot. Early warning triggers automatically at 80,000 gal/cycle."
     },
     {
       "id": "wtr-03",
       "code": "WTR-03",
-      "label": "Charleston Entry Island Meter",
+      "label": "Charleston Entry Island Meter (Ref)",
       "corridor": "Charleston",
       "lat": 32.92482,
       "lng": -96.37468,
-      "previousReading": 941200,
-      "currentReading": 988900,
-      "cycleStartReading": 941200,
-      "cycleGallons": 47700,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T09:10:00Z",
-      "lastReadBy": "E. Vasquez",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "M-06",
         "M-07",
         "M-08"
       ],
-      "notes": "Balanced pressure; rain sensor verified functional."
+      "notes": "Pre-start baseline slot. Weekly reads begin April 2027."
     },
     {
       "id": "wtr-04",
       "code": "WTR-04",
-      "label": "Pleasant Hill Entry & Median Meter",
+      "label": "Pleasant Hill Entry & Median Meter (Ref)",
       "corridor": "Pleasant Hill",
       "lat": 32.92459,
       "lng": -96.37081,
-      "previousReading": 1125400,
-      "currentReading": 1179800,
-      "cycleStartReading": 1125400,
-      "cycleGallons": 54400,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T09:35:00Z",
-      "lastReadBy": "E. Vasquez",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "M-09",
         "M-10",
         "M-11"
       ],
-      "notes": "Covers Pleasant Hill monumental islands and seasonal color beds."
+      "notes": "Pre-start baseline slot. Hard cap enforced at 100,000 gal/meter/cycle."
     },
     {
       "id": "wtr-05",
       "code": "WTR-05",
-      "label": "Gettysburg Blvd West Spine Meter",
+      "label": "Gettysburg Blvd West Spine Meter (Ref)",
       "corridor": "Gettysburg Blvd",
       "lat": 32.92522,
       "lng": -96.36665,
-      "previousReading": 1872000,
-      "currentReading": 1938900,
-      "cycleStartReading": 1872000,
-      "cycleGallons": 66900,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T10:05:00Z",
-      "lastReadBy": "D. Carter",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "M-12",
         "M-13",
         "M-14"
       ],
-      "notes": "Internal spine turf & median trees through Phase 2C boundary."
+      "notes": "Pre-start baseline slot covering internal spine through Phase 2C."
     },
     {
       "id": "wtr-06",
       "code": "WTR-06",
-      "label": "Gettysburg Blvd East Spine Meter",
+      "label": "Gettysburg Blvd East Spine Meter (Ref)",
       "corridor": "Gettysburg Blvd",
       "lat": 32.92488,
       "lng": -96.36295,
-      "previousReading": 760400,
-      "currentReading": 862200,
-      "cycleStartReading": 760400,
-      "cycleGallons": 101800,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T10:30:00Z",
-      "lastReadBy": "D. Carter",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "M-15",
         "M-16",
         "M-17"
       ],
-      "notes": "CAP EXCEEDED (101,800 / 100,000 gal). Suspected lateral leak near M-16; throttle scheduled."
+      "notes": "Pre-start baseline slot covering Gettysburg Blvd east spine in Phase 3B."
     },
     {
       "id": "wtr-07",
       "code": "WTR-07",
-      "label": "Bassett Hall Entry Meter",
+      "label": "Bassett Hall Entry Meter (Ref)",
       "corridor": "Bassett Hall",
       "lat": 32.91982,
       "lng": -96.36514,
-      "previousReading": 540000,
-      "currentReading": 591300,
-      "cycleStartReading": 540000,
-      "cycleGallons": 51300,
+      "previousReading": 0,
+      "currentReading": 0,
+      "cycleStartReading": 0,
+      "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-18T11:00:00Z",
-      "lastReadBy": "D. Carter",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Opening Read (Mar 1, 2027)",
       "readCadence": "weekly_apr_oct",
       "servedAssets": [
         "M-18",
         "M-19",
         "M-20"
       ],
-      "notes": "Covers Bassett Hall entry monuments and Phase 3B perimeter beds."
+      "notes": "Pre-start baseline slot covering Bassett Hall monuments & Phase 3B perimeter."
     },
     {
       "id": "wtr-08",
       "code": "WTR-08",
-      "label": "Phase 3C Reserve / Unverified Meter",
+      "label": "Phase 3C Reserve (Pending Plat)",
       "corridor": "Phase 3C",
       "lat": 32.91895,
       "lng": -96.3629,
@@ -594,102 +570,53 @@
       "cycleGallons": 0,
       "warningThreshold": 80000,
       "capLimit": 100000,
-      "lastReadAt": "2026-12-10T14:00:00Z",
-      "lastReadBy": "Pending Plat",
+      "lastReadAt": "2027-02-28T08:00:00Z",
+      "lastReadBy": "Pending Plat Verification",
       "readCadence": "monthly_nov_mar",
       "servedAssets": [
         "CA-3C"
       ],
-      "notes": "Placeholder pending Phase 3C plat & City of Fate meter ID confirmation."
+      "notes": "Placeholder pending Phase 3C recorded plat & City of Fate meter ID confirmation."
     }
   ],
   "logs": [
     {
-      "id": "log-101",
-      "assetId": "m-16",
-      "assetName": "Gettysburg East Monument (Phase 3B)",
-      "assetCode": "M-16",
-      "serviceType": "irrigation_check",
-      "providerName": "Trinity Valley Grounds & Irrigation LLC",
-      "technician": "Devon Carter",
-      "licenseNumber": "TX LI #24819",
-      "timestamp": "2026-12-18T10:36:00Z",
-      "status": "issue_flagged",
-      "cycleNumber": 34,
-      "notes": "WTR-06 hit 101,800 gal (1,800 gal over 100k cycle cap). Found soggy turf along south curb of M-16. Flagged for lateral line pressure test and shutoff valve adjustment.",
-      "gpsLat": 32.92482,
-      "gpsLng": -96.36219,
-      "gpsVerifiedDistanceFt": 14,
-      "gallonsRecorded": 101800
-    },
-    {
-      "id": "log-102",
+      "id": "log-pre-01",
       "assetId": "hq-01",
       "assetName": "Williamsburg HOA Clubhouse & Office",
       "assetCode": "HQ-01",
-      "serviceType": "meter_read",
-      "providerName": "Trinity Valley Grounds & Irrigation LLC",
-      "technician": "Marcus Reyes",
-      "licenseNumber": "TX LI #24819",
-      "timestamp": "2026-12-18T08:42:00Z",
-      "status": "warning",
-      "cycleNumber": 34,
-      "notes": "WTR-02 read at 2,973,600 (83,500 gal this cycle — crossed 80k warning threshold). Reduced Zone 4 start times by 20%.",
-      "gpsLat": 32.92751,
-      "gpsLng": -96.37652,
-      "gpsVerifiedDistanceFt": 28,
-      "gallonsRecorded": 83500
+      "serviceType": "gap_verification",
+      "serviceClass": "Class A",
+      "crewSize": 6,
+      "providerName": "Harrison Landscape and Renovation LLC",
+      "technician": "Harrison Crew Lead (Pre-Start)",
+      "licenseNumber": "TDA / LI — Confirm # on kickoff",
+      "timestamp": "2027-02-15T14:00:00Z",
+      "status": "pending_review",
+      "cycleNumber": 0,
+      "notes": "ILLUSTRATIVE PRE-START ENTRY (Term begins Mar 1, 2027): Joint walkthrough with Association designee to photo-document starting condition, verify staging/access, and order Year 1 soil test.",
+      "gpsLat": 32.927586,
+      "gpsLng": -96.376438,
+      "gpsVerifiedDistanceFt": 0
     },
     {
-      "id": "log-103",
-      "assetId": "m-12",
-      "assetName": "Gettysburg Blvd West Gateway Island",
-      "assetCode": "M-12",
-      "serviceType": "mow_edge",
-      "providerName": "Trinity Valley Grounds & Irrigation LLC",
-      "technician": "Devon Carter",
-      "licenseNumber": "TX LI #24819",
-      "timestamp": "2026-12-18T09:50:00Z",
-      "status": "completed",
-      "cycleNumber": 34,
-      "notes": "Mowed, edged, and blew sidewalks along Gettysburg Blvd spine through Phase 2C.",
-      "gpsLat": 32.92541,
-      "gpsLng": -96.36882,
-      "gpsVerifiedDistanceFt": 19
-    },
-    {
-      "id": "log-104",
-      "assetId": "m-06",
-      "assetName": "Charleston Entry West Monument",
-      "assetCode": "M-06",
-      "serviceType": "monument_service",
-      "providerName": "Trinity Valley Grounds & Irrigation LLC",
-      "technician": "Elena Vasquez",
-      "licenseNumber": "TX LI #24819",
-      "timestamp": "2026-12-17T14:15:00Z",
-      "status": "completed",
-      "cycleNumber": 34,
-      "notes": "Bed weeded, stone face wiped, and winter color inspected on both Charleston islands.",
-      "gpsLat": 32.92501,
-      "gpsLng": -96.37516,
-      "gpsVerifiedDistanceFt": 11
-    },
-    {
-      "id": "log-105",
+      "id": "log-pre-02",
       "assetId": "ca-3c",
       "assetName": "Phase 3C Tract (RFP Gap — No Plat)",
       "assetCode": "CA-3C",
       "serviceType": "gap_verification",
-      "providerName": "Williamsburg HOA Ops",
-      "technician": "Marcus Reyes",
-      "licenseNumber": "TX LI #24819",
-      "timestamp": "2026-12-10T14:05:00Z",
+      "serviceClass": "Class D Buffer",
+      "crewSize": 1,
+      "providerName": "Harrison Landscape and Renovation LLC",
+      "technician": "Harrison Estimator / Ops",
+      "licenseNumber": "Pre-Start Audit",
+      "timestamp": "2027-02-15T15:00:00Z",
       "status": "pending_review",
-      "cycleNumber": 33,
-      "notes": "Requested Phase 3C recorded plat and irrigation meter list from D.R. Horton / Rockwall County Clerk.",
+      "cycleNumber": 0,
+      "notes": "OPEN DATA GAP: Confirm Phase 3C plat, City of Fate meter IDs, and 10.01 ac delta between 78.65 ac mapped scope and 88.66 ac RFP headline prior to Cycle 1.",
       "gpsLat": 32.91885,
       "gpsLng": -96.36355,
-      "gpsVerifiedDistanceFt": 42
+      "gpsVerifiedDistanceFt": 0
     }
   ]
 }
